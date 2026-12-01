@@ -1,9 +1,10 @@
 ---
 title: Choose finance and operations data in Azure Synapse Link for Dataverse
 description: Learn how to choose Dynamics 365 finance and operations apps data in Microsoft Azure Synapse Link for Dataverse and work with Azure Synapse Link and Power BI.
-ms.date: 11/03/2026
+ms.date: 11/19/2026
 ms.reviewer: matp 
 ms.topic: "how-to"
+ai-usage: ai-assisted
 applies_to: 
   - "powerapps"
 author: anibakore-msft
@@ -15,19 +16,22 @@ ms.custom: bap-template
 ---
 # Choose finance and operations data in Azure Synapse Link for Dataverse
 
-Microsoft Azure Synapse Link for Dataverse lets you choose data from Dynamics 365 finance and operations apps. Use Azure Synapse Link to continuously export data from finance and operations apps into Azure Synapse Analytics and Azure Data Lake Storage Gen2.
+Use **Link data** in Power Apps to choose data from Dynamics 365 finance and operations apps. For table analytics in Delta Parquet format, use [Link to Microsoft Fabric](fabric-link-to-data-platform.md). To load incremental changes into your own downstream data warehouse, use Azure Synapse Link for Dataverse to export CSV files to Azure Data Lake Storage Gen2.
 
 Azure Synapse Link for Dataverse is a service that's designed for enterprise big data analytics. It provides scalable high availability together with disaster recovery capabilities. Data is stored in the Common Data Model format, which provides semantic consistency across apps and deployments.
 
-Azure Synapse Link for Dataverse offers the following features that you can use with finance and operations data:
+You can use the following features with finance and operations data:
 
 - You can choose both standard and custom finance and operations entities and tables.
 - Continuous replication of entity and table data is supported. Create, update, and delete (CUD) transactions are also supported.
-- You can link or unlink the environment to Azure Synapse Analytics and/or Data Lake Storage Gen2 in your Azure subscription. You don't have to go to the Azure portal or Microsoft Dynamics Lifecycle Services for system configuration.
-- You can choose data and explore by using Azure Synapse. You don't have to run external tools to configure Synapse Analytics workspaces.
-- All features of Azure Synapse Link for Dataverse are supported. These features include availability in all regions, saving as Parquet Delta files, and restricted storage accounts.
+- You can access tables in Microsoft Fabric without provisioning your own storage account, Azure Synapse workspace, or Spark pool.
+- You can export incremental data changes as CSV files to your own Azure Data Lake Storage Gen2 account.
 - The table limits in the Export to Data Lake service aren't applicable in Azure Synapse Link for Dataverse.
-- By default, saving in Parquet Delta Lake format is enabled for finance and operations data, so that query response times are faster.
+
+> [!IMPORTANT]
+> The Delta Lake (Parquet) export option that uses your own storage account, Azure Synapse workspace, and Spark pool is deprecated. It isn't available to new customers as of October 15, 2026. Existing customers must transition to CSV output in Azure Synapse Link or [Link to Microsoft Fabric](fabric-link-to-data-platform.md) by December 2027, when the Delta Lake (Parquet) export option will no longer be available.
+>
+> Incremental CSV exports aren't affected by this deprecation. For guidance for eligible existing Delta Lake customers, see [Export Dataverse data in Delta Lake format](azure-synapse-link-delta-lake.md).
 
 > [!NOTE]
 > 
@@ -48,45 +52,33 @@ Azure Synapse Link for Dataverse offers the following features that you can use 
    > [!NOTE]
    > With the availability of [Power Platform environment provisioned with ERP-based templates](/power-platform/admin/unified-experience/tutorial-deploy-new-environment-with-erp-template?tabs=PPAC), also known as *unified environments*, Microsoft offers limited support for cloud hosted environments (CHE) as of June 1, 2024. If you're using cloud hosted environments, consider moving to [Power Platform environment provisioned with ERP based templates](/power-platform/admin/unified-experience/tutorial-deploy-new-environment-with-erp-template?tabs=PPAC).
 
-- You can't add finance and operations data to an existing storage account that's configured with Azure Synapse Link. You must have access to an Azure subscription so that you can create a new Synapse Link profile. 
 - Depending on how you plan to consume finance and operations data, there are additional prerequisites as shown here.
 
 | How you plan to consume data  |  Azure Synapse Link feature you use | Prerequisites and Azure resources needed |
 |-------------------------------|------------------------------------|------------------------------------------|
-| **Access finance and operations tables via Microsoft Fabric** <br><br>  No need to bring your own storage, Synapse workspace, or Spark pool because the system uses Dataverse storage and compute resources| [Link to Fabric](azure-synapse-link-view-in-fabric.md)  | Microsoft Fabric workspace |
-| **Access finance and operations tables via Synapse query** <br><br> Finance and operations tables are saved in delta parquet format enabling better read performance. You can't choose finance and operations tables to be saved in CSV format. | Go to [Add finance and operations tables in Azure Synapse Link](#add-finance-and-operations-tables-in-azure-synapse-link)  |  Azure Data lake <br> Azure Synapse workspace <br> Azure Synapse Spark pool  | 
-| **Load incremental data changes into your own downstream data warehouse** <br><br> The system saves incremental changes into files in CSV format. No need to bring Synapse workspace or Spark pool because your data is saved in CSV format.  | Go to [Access incremental data changes from finance and operations](#access-incremental-data-changes-from-finance-and-operations)  <br> Also go to [Azure Synapse Link - incremental update](/power-apps/maker/data-platform/azure-synapse-incremental-updates)) | Azure data lake  |
+| **Access finance and operations tables via Microsoft Fabric.** <br><br> You don't need to bring your own storage, Synapse workspace, or Spark pool because the system uses Dataverse storage and compute resources. | [Add finance and operations tables in Microsoft Fabric](#add-finance-and-operations-tables-in-microsoft-fabric). | A Microsoft Fabric workspace and the [Link to Microsoft Fabric prerequisites](fabric-link-to-data-platform.md#prerequisites). For low-latency sync, also meet the [finance and operations build requirements](fabric-link-to-data-platform.md#prerequisites-for-finance-and-operations-apps). |
+| **Load incremental data changes into your own downstream data warehouse.** <br><br> The system saves incremental changes as CSV files. You don't need a Synapse workspace or Spark pool. | [Access incremental data changes from finance and operations](#access-incremental-data-changes-from-finance-and-operations). | An Azure subscription and a new Azure Data Lake Storage Gen2 account that meets the [storage prerequisites](azure-synapse-link-data-lake.md#prerequisites). You can't add finance and operations data to an existing storage account that's configured with Azure Synapse Link. |
 
-## Add finance and operations tables in Azure Synapse Link
+<a name="add-finance-and-operations-tables-in-azure-synapse-link"></a>
 
-You can enable both finance and operations tables and finance and operations entities in Azure Synapse Link for Dataverse. This section is focused on finance and operations tables.
+## Add finance and operations tables in Microsoft Fabric
 
-1. Sign in to Power Apps and select the environment you want.
-1. On the left navigation pane, select **Link data**, and then select **Other Links**.
-1. On the command bar, select **+ New link to data lake**.
-1. Select **Connect to your Azure Synapse Analytics workspace**, and then select the **Subscription**, **Resource group**, and **Workspace name**.
-1. Select **Use Spark pool for processing**, and then select the precreated Spark pool and storage account.
-1. Select **Next**.
-1. Add the tables you want to export. You can choose finance and operations tables provided the [prerequisites](#prerequisites) are met.
-1. Select **Advanced**, select **Show advanced configuration settings**, and enter the time interval, in minutes, for how often the incremental updates should be captured. The options **Append only** and **Partition** available at the table level are ignored for finance and operations tables because the system determines the partitioning strategy.
-1. Select **Save**. The selected tables are initialized and ready for reporting.
+Use **Link to Microsoft Fabric** to access finance and operations tables in Delta Parquet format. This section focuses on tables. For data entities, see [Enable finance and operations data entities in Azure Synapse Link](#enable-finance-and-operations-data-entities-in-azure-synapse-link).
 
-![Adding finance and operations tables in Azure Synapse Link](media/synapse_link_delta_3_loops.gif)
+1. Sign in to [Power Apps](https://make.powerapps.com) and select the environment linked to your finance and operations apps.
+2. On the left navigation pane, select **Link data**. [!INCLUDE [left-navigation-pane](../../includes/left-navigation-pane.md)]
+3. Select **Create a new Fabric link**, and follow the [Fabric link setup instructions](fabric-link-to-data-platform.md#create-a-link-to-fabric) to select your workspace and configure a connection.
+4. On the **Select Tables** step, select **Finance and Ops**, and then choose the tables you want to sync.
+5. Select **Next**, review your selections, and then select **Finish**. The system initializes the selected tables and creates shortcuts in your Fabric lakehouse.
+
+:::image type="content" source="media/Fabric/link-data-wizard-05.png" alt-text="Select Tables step in the Fabric link wizard, with Dataverse and Finance and Ops table categories.":::
+
+To add tables to an existing Fabric link, select the link under **Fabric Links** on the **Link data** page, and then select **Manage tables**. For more information, see [Add or remove tables linked to Fabric](fabric-link-to-data-platform.md#add-or-remove-tables-linked-to-fabric).
 
 > [!NOTE]
 >
-> - Finance and operations apps tables are allowed only in Azure Synapse Link. Makers can't see them in the **Tables** area in Power Apps (make.powerapps.com).
+> - Finance and operations apps tables are available through **Link data**. Makers can't see them in the **Tables** area in Power Apps (make.powerapps.com).
 > - You don't have to define finance and operations apps tables as virtual tables, and you don't have to enable change tracking for each table.
->
-> - You can't add finance and operations tables into an existing Synapse Link profile that contained Dataverse tables. You need to create a new profile. Once you create a new profile, you can add tables from both finance and operations as well as Dataverse.
-> 
-> - To include finance and operations tables in Synapse Link, you must enable the [Delta lake feature](/power-apps/maker/data-platform/azure-synapse-link-delta-lake) in your Synapse Link profile. Finance and operations table selection isn't visible if your Synapse Link profile isn't configured for Delta lake.
->
-> - Delta lake conversion time interval determines how often table data is updated in delta format. For near real time updates, enter 5, 15 or 60 minutes as the desired updated time interval. Choose 1440 for daily time interval if near real-time updates aren't required. Delta conversion consumes compute resources from the Spark pool you have provided in the configuration of the Synapse Link profile. The lower the time interval, the more compute resources are consumed and you can incur more cost. You can monitor the Spark pool cost in Azure portal to see the compute cost.
->
-> - The time interval chosen for Spark conversion might not reflect the actual data freshness you observe in the lake. By entering 15 minutes as the time interval, you request Delta conversion jobs to be triggered every 15 minutes in case there are data changes. Depending on the size of the Spark compute pool and the amount of incremental data available for processing, the actual data refresh observed in the lake could be more than 15 minutes. You can increase the size of the Spark pool to achieve better data refresh times. More information: [Recommended spark pool configuration](/power-apps/maker/data-platform/azure-synapse-link-delta-lake#recommended-spark-pool-configuration)
->
-> - In the event that the system ran into an error during initial sync or updates, you receive an error and a link to trouble-shooting documents that can be used to diagnose and resolve the error.
 
 ### Known limitations and changes to behavior
 
@@ -174,21 +166,22 @@ If you are on a previous version of finance and operations, you need to update t
 
 ## Access incremental data changes from finance and operations
 
-To load incremental data changes from finance and operations into your own downstream data warehouse, create an Azure Synapse Link profile that provides only incremental data. Azure Synapse Link provides an initial export of all data rows and then provides you with access to data that changed periodically. The data is provided in CSV files stored in time stamped folders and you can easily consume the data using Azure Data factory or other data tools. More information:  [Azure Synapse Link - incremental update](azure-synapse-link-incremental.md)
+To load incremental data changes from finance and operations into your own downstream data warehouse, create an Azure Synapse Link profile that provides only incremental data. Azure Synapse Link provides an initial export of all data rows and then provides you with access to data that changed periodically. The data is provided in CSV files stored in time stamped folders and you can easily consume the data using Azure Data factory or other data tools. More information: [Query and analyze incremental updates](azure-synapse-incremental-updates.md).
 
 To create an Azure Synapse Link profile with incremental data:
 
-1. Sign in to Power Apps and select the environment you want.
-1. On the left navigation pane, select **Link data**, and then select **Other Links**.
-1. In the **Other Links** section, select **+ New link** on the command bar.
-1. Select **Subscription**, **Resource group** and a **Storage account**. You don't need to provide a Synapse workspace or a Spark pool.
-1. Select **Next**. The option to choose tables appears.
-1. Select **Advanced**, select **Show advanced configuration settings**, and then enable the option **Enable incremental update folder structure**
-1. In the **Time interval** field, choose the desired frequency for reading incremental data. Using this frequency, the system partitions data into time stamped folders such that you can read the data without being impacted by ongoing write operations.  
-1. Select the Dataverse tables you want. You can also select finance and operations tables. The options **Append only** and **Partition** available at a table level are ignored. Data files are always appended and data is partitioned yearly.
-1. Select **Save**. Tables selected are initialized and you see incremental data in the storage account.
+1. Sign in to [Power Apps](https://make.powerapps.com) and select the environment you want.
+2. On the left navigation pane, select **Link data**.
+3. Select **Create link to data lake**.
 
-![Adding incremental data changes from finance and operations tables.](media/Synapse_link_Incremental_3_loops.gif)
+   :::image type="content" source="media/bring-your-parquet-link-data.png" alt-text="Link data page with Create link to data lake selected for a CSV export.":::
+
+4. Select **Subscription**, **Resource group**, and a **Storage account**. You don't need to provide a Synapse workspace or a Spark pool.
+5. Select **Next**. The option to choose tables appears.
+6. Select **Advanced**, select **Show advanced configuration settings**, and then enable **Enable incremental update folder structure**.
+7. In the **Time interval** field, choose the desired frequency for reading incremental data. Using this frequency, the system partitions data into time stamped folders such that you can read the data without being impacted by ongoing write operations.
+8. Select the Dataverse tables you want. You can also select finance and operations tables. The options **Append only** and **Partition** available at a table level are ignored. Data files are always appended and data is partitioned yearly.
+9. Select **Save**. Tables selected are initialized and you see incremental data in the storage account.
 
 > [!NOTE]
 >
@@ -210,7 +203,7 @@ Long-running transactions can hold the minimum active row version (MARV), preven
 
 Each periodic incremental synchronization resumes from the watermark. For example, if the watermark remains at version 100 because an active transaction holds MARV at version 101, committed records at versions 102–150 can still be exported. Until MARV advances, those committed records can be processed across successive sync cycles. The extra processing can cause sustained latency if MARV remains unchanged for an extended period. This behavior is by design and doesn't mean that synchronization has stopped.
 
-If Delta Lake conversion isn't enabled, repeated records can appear as duplicates in CSV files across multiple timestamped folders. Your downstream data pipeline must handle repeated records with the same ID and version number. If Delta Lake conversion is enabled, repeated records are reconciled during Delta Lake conversion.
+Repeated records can appear as duplicates in incremental CSV files across multiple timestamped folders. Your downstream data pipeline must handle repeated records with the same ID and version number. For existing Delta Lake profiles, repeated records are reconciled during Delta Lake conversion.
 
 To reduce this impact, review batch jobs, integrations, and other processes that keep transactions open in finance and operations apps:
 
@@ -268,7 +261,7 @@ The process of enabling finance and operations entities has the following steps.
 1. [Enable finance and operations virtual entities in the Power Apps maker portal](#enable-finance-and-operations-virtual-entities-in-power-apps). This step lets you use finance and operations entities in Power Apps (make.powerapps.com) to build apps. You can also use them with Azure Synapse Link.
 2. [Enable row version change tracking for Entities](/dynamics365/fin-ops-core/dev-itpro/data-entities/rowversion-change-track#enable-row-version-change-tracking-for-data-entities). You must complete this step to enable Azure Synapse Link to use finance and operations entities.
 
-After you complete both steps, you can select finance and operations entities in Azure Synapse Link under **Dataverse tables**. To create Azure Synapse Link for Dataverse in Delta Lake format, follow the steps in [Export Dataverse data in Delta Lake format](/power-apps/maker/data-platform/azure-synapse-link-delta-lake).
+After you complete both steps, you can select finance and operations entities under **Dataverse tables** when you configure a link. For Delta Parquet output, use [Link to Microsoft Fabric](fabric-link-to-data-platform.md). For incremental CSV output, follow [Access incremental data changes from finance and operations](#access-incremental-data-changes-from-finance-and-operations).
 
 > [!NOTE]
 > Finance and operations entities start with the prefix **mserp\_**.

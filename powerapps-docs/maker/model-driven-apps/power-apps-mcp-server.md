@@ -1,7 +1,7 @@
 ---
 title: "Work with Power Apps MCP server" 
 description: Learn about the tools available with the Power Apps MCP Server.
-ms.date: 04/07/2026
+ms.date: 11/30/2026
 ms.reviewer: matp
 ms.topic: how-to
 author: HemantGaur
@@ -72,7 +72,7 @@ To configure an existing agent that was in the previous version of agent feed to
 
 ## List of tools
 
-Once connected to the Power Apps MCP Server, the agent can choose from various tools in the Power Platform environment. These tools can generate agent feed items that render different user experiences, such as a side‑by‑side view for data entry agents or direct navigation to a record for `request_for_assistance` scenarios. 
+Once connected to the Power Apps MCP Server, the agent can choose from various tools in the Power Platform environment. These tools can generate agent feed items that render different user experiences, such as a side-by-side view for data entry agents or dedicated links to related records and resources for `request_assistance` scenarios.
 
 | Tool | Description |
 |------|-------------|
@@ -82,11 +82,11 @@ Once connected to the Power Apps MCP Server, the agent can choose from various t
 
 ## log_for_review
 
-Records completed agent work to the agent feed for review. The `log_for_review` tool is intended for scenarios where an agent has sufficient information to act autonomously but the user should still be made aware of what the agent has done. This tool can be thought of as a way to passively oversee the high-confidence or low-risk actions performed by agents. It is best suited for decisions that can be easily revised or rolled back if the agent happens to perform the action incorrectly. Besides title, description, and steps you can also ask the tool to add a link to either the relevant Dataverse record or to an app-external URL. If an agent action touches multiple Dataverse records, you can instruct the agent which record it should navigate to in connection with the created task. It could be the link to the record the agent created using the Dataverse MCP server or a record link present in context like the record that triggered the agent execution. These tasks are shown in the agent feed's **Completed** tab.
+Records completed agent work to the agent feed for review. The `log_for_review` tool is intended for scenarios where an agent has sufficient information to act autonomously but the user should still be made aware of what the agent has done. This tool can be thought of as a way to passively oversee the high-confidence or low-risk actions performed by agents. It is best suited for decisions that can be easily revised or rolled back if the agent happens to perform the action incorrectly. Besides title, description, and steps, you can ask the tool to add links to one or more relevant Dataverse records or app-external URLs. For example, an item can link to both a record created by the agent and the record that triggered the agent execution. Users expand the item to review its details and select a dedicated related-record button or resource link when they want to open it. These tasks are shown in the agent feed's **Completed** tab.
 
 ### Sample instruction
 
-When the customer makes a booking from the portal this agent must log the details for review. The review item title should be based on the booking reference number and must use the exact prefix “Review Web Booking: ”. In the review description, write a concise summary of the booking that includes main fields like Booking Reference, Booking Date, Seat Number, and Status, so a reviewer can quickly understand what was processed without opening the record. Ensure the description reads as a short paragraph and accurately reflects the current values from the booking record. Include your reasoning as steps. Also, include a link to the booking record.
+When the customer makes a booking from the portal this agent must log the details for review. The review item title should be based on the booking reference number and must use the exact prefix “Review Web Booking: ”. In the review description, write a concise summary of the booking that includes main fields like Booking Reference, Booking Date, Seat Number, and Status, so a reviewer can quickly understand what was processed without opening the record. Ensure the description reads as a short paragraph and accurately reflects the current values from the booking record. Include your reasoning as steps. Also, include links to the booking record and its related flight record.
 
 :::image type="content" source="media/add-agents-to-app/log-for-review-example.png" alt-text="Log for review example":::
 
@@ -98,11 +98,11 @@ You can observe the **In progress** status for the agent run in the activity tab
 
 :::image type="content" source="media/add-agents-to-app/copilot-studio-agent-in-progress.png" alt-text="In progress status in Copilot Studio":::
 
-Like with the `log_for_review` tool, you can control the task output for title, description, and steps and can be specific when telling the agent which link to associate with a given task.
+Like with the `log_for_review` tool, you can control the task output for title, description, and steps. You can also tell the agent to associate one or more relevant Dataverse records or external resources with the task.
 
 ### Sample instruction
 
-When this agent is triggered by the creation of a new support case, it should request assistance. In the request, set the title by prefixing the value of issue with “Assistance needed: ”. In the task description include the issue type, issue description, date reported, and the resolved value. Include your reasoning steps. Also include a link to the related Dataverse issue record. Once the user completes the task, continue processing by setting the case status to Closed.
+When this agent is triggered by the creation of a new support case, it should request assistance. In the request, set the title by prefixing the value of issue with “Assistance needed: ”. In the task description include the issue type, issue description, date reported, and the resolved value. Include your reasoning steps. Also include links to the Dataverse issue record and its related booking record. Once the user completes the task, continue processing by setting the case status to Closed.
 
 :::image type="content" source="media/add-agents-to-app/request-assistance-with-nav-example.png" alt-text="Request user assistance example":::
 

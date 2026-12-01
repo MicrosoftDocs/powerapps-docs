@@ -5,7 +5,7 @@ author: jasongre
 ms.subservice: mda-maker
 ms.author: jasongre
 ms.reviewer: matp
-ms.date: 09/25/2026
+ms.date: 12/01/2026
 ms.topic: how-to
 applies_to:
   - PowerApps
@@ -40,6 +40,8 @@ More information: [Create and edit generative pages with AI code generation tool
 
 Create generative pages directly in the browser at [make.powerapps.com](https://make.powerapps.com) using a conversational UI experience. This experience is best for makers who prefer to stay in the Power Apps designer and don't need a local development setup. It's available in the United States, Great Britain, Australia, and Singapore.
 
+Currently in preview, you can connect your GitHub account to access additional advanced AI models directly in the generative page designer. Using these models consumes GitHub AI Credits. See [Connect a GitHub account to use additional AI models (preview)](#connect-a-github-account-to-use-additional-ai-models-preview).
+
 The rest of this article describes the in-browser experience.
 
 ## Prerequisites
@@ -51,6 +53,23 @@ The rest of this article describes the in-browser experience.
 
 > [!IMPORTANT]
 > Connector support, Custom API support, and Application Insights telemetry for generative pages are preview features. Preview features aren't meant for production use and might have restricted functionality. Custom APIs run in the context of the signed-in user and are subject to Dataverse security.
+
+## Connect a GitHub account to use additional AI models (preview)
+
+[!INCLUDE [cc-beta-prerelease-disclaimer](../../includes/cc-beta-prerelease-disclaimer.md)]
+
+You can connect your GitHub account to access additional advanced AI models when creating and refining generative pages directly in the Power Apps designer. Using these models consumes GitHub AI Credits. This capability is in preview.
+
+[!INCLUDE [cc-beta-prerelease-disclaimer](../../../shared/preview-includes/preview-note-pp.md)]
+
+Before connecting your account, review the following information in the **Connect GitHub account** dialog:
+
+> [!IMPORTANT]
+> This feature uses your GitHub account, and GitHub will bill the account for this usage. Your prompts and application context will be sent to GitHub to be processed and stored under the GitHub terms applicable to your or your organization's GitHub account and either the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) or [GitHub DPA](https://github.com/customer-terms/github-data-protection-agreement).
+
+Select **Proceed** to continue connecting your account.
+
+For information about credit usage and billing, see [GitHub Copilot billing](https://docs.github.com/en/copilot/reference/copilot-billing).
 
 ## Create a generative page in model-driven apps
 
@@ -83,10 +102,10 @@ The rest of this article describes the in-browser experience.
     :::image type="content" source="media/generative-page/choose-model-generative-page.png" alt-text="Choose the AI model you want to use to generate your page" lightbox="media/generative-page/choose-model-generative-page.png":::
 
    > [!NOTE]
-   > GPT-4.1 is currently the only available model in the Power Apps maker experience for generative pages.
+   > Connecting your GitHub account to access additional advanced models in the designer is a preview capability. Using these models consumes GitHub AI Credits. Before connecting, review the billing, terms, and privacy information in [Connect a GitHub account to use additional AI models (preview)](#connect-a-github-account-to-use-additional-ai-models-preview).
 
    > [!TIP]
-   > Want to use the latest AI models? You can do so by creating and editing generative pages with [AI code generation tools](generative-page-external-tools.md), which give you access to newer frontier models.
+   > For access to newer AI models through a local development workflow, use GitHub Copilot CLI or other supported external AI code generation tools with the `model-apps` plugin. This remains the recommended authoring approach. See [Create and edit generative pages with AI code generation tools](generative-page-external-tools.md).
 
 1. When you're finished describing the page, select **Generate page**.
 
