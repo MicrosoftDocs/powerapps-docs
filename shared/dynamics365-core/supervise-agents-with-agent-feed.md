@@ -39,12 +39,13 @@ The feed shows a list of agent tasks. Each item can include:
 - Description of the tasks with optional steps
 - The agent's name and icon
 - A timestamp of when the task was logged
+- Links to one or more related Dataverse records or external resources
    :::image type="content" source="/power-apps/user/media/agent-supervision/agent-feed-card-map.png" alt-text="Agent feed card map" lightbox="/power-apps/user/media/agent-supervision/agent-feed-card-map.png":::
 
 Activity is grouped into two sections:
 
 - **Needs Attention**: Shows tasks that are waiting for your input or need your attention. These tasks are logged by using the `request_assistance` or `invoke_data_entry` MCP tools.
-- **Completed**: Displays all other agent feed tasks, including tasks the user completed and tasks the agent completed that are logged for review by using the `request_review` MCP tool.
+- **Completed**: Displays all other agent feed tasks, including tasks the user completed and tasks the agent completed that are logged for review by using the `log_for_review` MCP tool.
 
 By default, each section loads 20 agent tasks and lazy loading is enabled as you scroll. The sections are sorted chronologically by the last modification date of each action.
 
@@ -52,6 +53,8 @@ You can filter the feed by agents.
  :::image type="content" source="/power-apps/user/media/agent-supervision/agent-feed-filters.png" alt-text="Agent feed filters" lightbox="/power-apps/user/media/agent-supervision/agent-feed-filters.png":::
 
 View the agent feed in a side pane to support multitasking or expand it to full screen for focused review.
+
+Select an agent feed item to expand or collapse its details. You can keep multiple items expanded at the same time to compare related agent activity. Expanding an item doesn't open its related record.
 
 ## Take action on agent activity
 
@@ -72,15 +75,13 @@ Take these actions on tasks under the **needs attention** tab in agent feed:
 > [!NOTE]
 > You can perform all actions either from the main screen in the feed or from the details page of a specific action.
 
-- **Request_review tasks**: Tasks logged via request_review mcp tool don't have any actions for the users. They're informational tasks completed autonomously by agent and can be found in completed agent feed tab.
+- **`log_for_review` tasks**: Tasks logged by using the `log_for_review` MCP tool don't have any actions for users. They're informational tasks completed autonomously by an agent and can be found in the **Completed** tab.
 
  :::image type="content" source="/power-apps/user/media/agent-supervision/agent-feed-request-review.png" alt-text="Agent feed request review tasks":::
 
-## Navigation from agent feed item 
+## Open records and resources from an agent feed item
 
-Agent feed tasks generated through the request_assistance or request_review MCP tools can reference a Dataverse record as a related navigation link in the agent description. This reference allows users to easily open and review associated data when interacting with the feed item.
-
- :::image type="content" source="/power-apps/user/media/agent-supervision/agent-feed-navigate-to-record.png" alt-text="Agent feed record navigation button" lightbox="/power-apps/user/media/agent-supervision/agent-feed-navigate-to-record.png":::
+Agent feed tasks generated through the `request_assistance` or `log_for_review` MCP tools can include links to one or more related Dataverse records or external resources. Expand the item to review its details, and then select a related-record button or resource link to open it. Related content opens only when you select its dedicated control.
 
 ## Insights panel 
 The default insights panel complements the agent feed by giving users a clear, aggregated view of how their agents and users collaborate over time. While the agent feed surfaces individual tasks and actions in the moment, the Insights chart provides a historical, high‑level representation of those interactions. This representation helps organizations understand the true patterns of human–agent collaboration, whether users step in to provide missing context, guide agents through a complex workflow, complete tasks directly, or monitor agent activity. By visualizing these trends over time, organizations gain transparency into how their agentic workflows actually operate in practice, strengthening trust, identifying friction points, and revealing opportunities to improve system reliability and user experience.
