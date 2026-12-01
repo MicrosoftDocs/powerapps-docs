@@ -60,7 +60,9 @@ Dynamics 365 applications&mdash;such as Dynamics 365 Sales, Dynamics 365 Custome
 - **Reusable skills across Dynamics 365 and Power Apps** &ndash; Users who are skilled in Power Apps or Dynamics 365 can now take advantage of those skills across the Dataverse platform. Creating tables, forms, and charts are now common tasks you perform across your applications.
 
     > [!NOTE]
-    > Finance and Operations apps currently require the configuration of the [Data Integrator](/power-platform/admin/data-integrator) to make your business data from Finance and Operations apps available in Dataverse.
+    >
+    > - Finance and Operations apps currently require the configuration of the [Data Integrator](/power-platform/admin/data-integrator) to make your business data from Finance and Operations apps available in Dataverse.
+    > - Dynamics 365 apps, such as Dynamics 365 for Sales, Dynamics 365 for Marketing, and Dynamics 365 Field Service include tables that might require additional licensing. For more information about licensing for these tables, see [Dynamics 365 Licensing Guidance](https://www.microsoft.com/licensing/guidance/Dynamics-365).
 
 ## Integrating data into Dataverse
 
