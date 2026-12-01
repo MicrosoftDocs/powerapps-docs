@@ -2,11 +2,10 @@
 title: Restore your canvas app to a previous version
 description: Learn about how to restore a canvas app to a previous version.
 author: emcoope-msft
-
 ms.topic: how-to
 ms.custom: canvas
 ms.reviewer: joshuapa
-ms.date: 3/10/2026
+ms.date: 11/30/2026
 ms.subservice: canvas-maker
 ms.author: emcoope
 search.audienceType: 
@@ -39,7 +38,7 @@ This article shows you how to restore a canvas app to a previous version that wa
 
     ![Select Versions](./media/restore-an-app/versions.png "Select Versions")
 
-1. Select **Restore** and confirm your changes by selecting **Restore** again.
+1. Select **Restore** from either the command bar or the **More Commands** menu, and confirm your changes by selecting **Restore** again.
 
     > [!NOTE]
     > - For apps older than 6 months, this action will repackage the app with the oldest version available. Functionality may have changed from the original packaging of the app

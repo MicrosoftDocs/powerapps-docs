@@ -4,7 +4,7 @@ description: Learn how end users, app makers, admins, and developers can use Pow
 author: tapanm-msft
 ms.subservice: common
 ms.topic: overview
-ms.date: 11/17/2025
+ms.date: 11/24/2026
 ms.author: tapanm
 ms.reviewer: joshuapa
 searchScope:
@@ -16,6 +16,7 @@ contributors:
   - Mattp123
 reviewer: joshuapartlow
 ---
+
 # What is Power Apps?
 
 Power Apps is a suite of apps, services, and connectors, as well as a data platform, that provides a rapid development environment to build custom apps for your business needs. With Power Apps, you can quickly build custom business apps that connect to your data stored either in the underlying data platform ([Microsoft Dataverse](/powerapps/maker/data-platform/data-platform-intro)) or in many online and on-premises data sources (such as SharePoint, Microsoft 365, Dynamics 365, SQL Server, and so on). 
@@ -31,16 +32,9 @@ Power Apps and Microsoft Copilot let you describe the app you want and AI design
 For more information:
 
 - [Try Power Apps for free](https://powerapps.microsoft.com/demo/)
-
 - Watch videos on the [Power Apps channel](https://www.youtube.com/channel/UCGfWR2ekfRFckLjev6eQYLg) on YouTube
 
-
-
 ## Power Apps for app makers and creators
-
-> [!NOTE]
->
-> Try the new Power Apps experience—an AI-native solution designed to simplify app creation. Effortlessly automate workflows, connect data sources, and speed up development, all without needing advanced coding skills. For more information, see [Overview of the New Power Apps experience (preview)](vibe/overview.md).
 
 With Power Apps, you can create two types of apps: **canvas** and **model-driven**. For more information, see [Overview of creating apps in Power Apps](maker/index.md).
 

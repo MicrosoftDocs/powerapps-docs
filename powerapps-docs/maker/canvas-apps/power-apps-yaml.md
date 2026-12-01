@@ -3,7 +3,7 @@ title: Source code files for canvas apps (pa.yaml)
 description: Learn about how to view source code files for canvas apps.
 author: marcelbf
 ms.author: marcelbf
-ms.date: 3/18/2025
+ms.date: 11/30/2026
 ms.topic: how-to
 ms.reviewer: joshuapa
 ms.subservice: canvas-maker
@@ -49,7 +49,6 @@ Connect to your environment using Power Platform CLI and then use the following 
 1. To list the canvas apps in your current environment, use the command: [pac canvas list](/power-platform/developer/cli/reference/canvas#pac-canvas-list).
 1. To extract the source code files, use the command: [pac canvas download](/power-platform/developer/cli/reference/canvas#pac-canvas-download) with the [parameter -d](/power-platform/developer/cli/reference/canvas#--extract-to-directory--d).
 
-
 ### Extract source code files from a .msapp file
 
 To extract source code files from a [.msapp file](export-import-single-app.md#export-msapp-files-in-power-apps), you have two options:
@@ -82,35 +81,9 @@ Currently, the only active schema version of Power Apps source code is Source Co
 
 |Format name|File extension|Description|
 |-----------|-----------|-------|
-| [Experimental](power-apps-yaml.md#experimental-format-fxyaml) | *.fx.yaml| Retired. Version used by the experimental [Power Apps Git version control](git-version-control.md) and [pac canvas unpack](/power-platform/developer/cli/reference/canvas#pac-canvas-unpack)—no longer in development.|
-| [Early preview](power-apps-yaml.md#preview) | -  | Retired. The version used by code view, copy code, and paste code. There's no version information in this schema.|
-| [Source code](power-apps-yaml.md#source-code-payaml) | *.pa.yaml files | Active. Includes enhancements and version details for source control. |
-
-## Experimental format (*.fx.yaml)
-
-This schema is retired.
-
-This schema describes an experimental format used by the Power Platform CLI to process and convert canvas apps into a source code format. This format isn't actively developed anymore.
-
-You can't directly convert ***.fx.yaml** files to the new formats. To convert older apps, package the canvas app as a **.msapp** file and import it into Power Apps Studio.
-
-## Preview
-
-This schema is retired.
-
-This version was used by [Code view](code-view.md) during the [preview](working-with-experimental-preview.md#preview) period. It is designed to create canvas apps in Power Apps Studio, letting you easily copy and paste controls. In this version, the source code is used in Power Apps Studio instead of being converted, like the experimental format.
-
-The format during preview was temporary and is no longer in use. You cannot paste code from the preview format.
-
-Here are the changes made from the experimental format:
-
-1. **ZIndex property removal**: The ZIndex property is removed. Instead, a screen is represented as an array of controls. The order of controls determines their stacking order. Normal controls are ordered in ascending order, while responsive controls are ordered in descending order.
-1. **JSON object representation replacement**: The "As" syntax is no longer used to define the control type. Instead, the left side of the control's name identifier remains unique. Only properties that differ from the default values are serialized. Two new properties define the control type and default values:
-
-- **Control**: Represents the control type in YAML.
-- **Variant**: Identifies a variant of a control type, which might alter default property values, add or remove properties, or modify the behavior or layout of the control.
-
-These properties are used for instantiating controls and don't accept Power Fx expressions.
+| [Source code](power-apps-yaml.md#source-code-payaml) | *.pa.yaml files | **Active**. Includes enhancements and version details for source control. |
+| [Experimental](power-apps-yaml.md#experimental-format-fxyaml) | *.fx.yaml| **Retired**. Version used by the experimental [Power Apps Git version control](git-version-control.md) and [pac canvas unpack](/power-platform/developer/cli/reference/canvas#pac-canvas-unpack)—no longer in development.|
+| [Early preview](power-apps-yaml.md#preview) | -  | **Retired**. Version used by code view, copy code, and paste code. There's no version information in this schema.|
 
 ## Source code (*.pa.yaml)
 
@@ -132,3 +105,29 @@ Updates from the previous format include:
     - Not all controls require a variant.
 4. Consistent ZIndex for All Controls:
     - All controls now use an ascending order to determine the ZIndex value, starting from 1. This behavior aligns with the [CSS 2 spec](https://drafts.csswg.org/css2/#z-index).
+
+## Experimental format (*.fx.yaml)
+
+**This schema is retired.**
+
+This schema describes an experimental format used by the Power Platform CLI to process and convert canvas apps into a source code format. This format isn't actively developed anymore.
+
+You can't directly convert ***.fx.yaml** files to the new formats. To convert older apps, package the canvas app as a **.msapp** file and import it into Power Apps Studio.
+
+## Preview
+
+**This schema is retired.**
+
+This version was used by [Code view](code-view.md) during the [preview](working-with-experimental-preview.md#preview) period. It is designed to create canvas apps in Power Apps Studio, letting you easily copy and paste controls. In this version, the source code is used in Power Apps Studio instead of being converted, like the experimental format.
+
+The format during preview was temporary and is no longer in use. You cannot paste code from the preview format.
+
+Here are the changes made from the experimental format:
+
+1. **ZIndex property removal**: The ZIndex property is removed. Instead, a screen is represented as an array of controls. The order of controls determines their stacking order. Normal controls are ordered in ascending order, while responsive controls are ordered in descending order.
+1. **JSON object representation replacement**: The "As" syntax is no longer used to define the control type. Instead, the left side of the control's name identifier remains unique. Only properties that differ from the default values are serialized. Two new properties define the control type and default values:
+
+- **Control**: Represents the control type in YAML.
+- **Variant**: Identifies a variant of a control type, which might alter default property values, add or remove properties, or modify the behavior or layout of the control.
+
+These properties are used for instantiating controls and don't accept Power Fx expressions.
