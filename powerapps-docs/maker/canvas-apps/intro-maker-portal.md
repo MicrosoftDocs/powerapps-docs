@@ -2,11 +2,11 @@
 title: Get started with Power Apps| MicrosoftDocs
 description: Learn how to navigate the Power Apps home page, create apps, manage environments, and access key features. Get started with Power Apps today to build your first application.
 ms.custom: 
-ms.date: 02/19/2026
+ms.date: 11/19/2026
 ms.update-cycle: 180-days
 ms.reviewer: joshuapa
 ms.topic: overview
-author: "joshuapartlow"
+author: joshuapartlow
 ms.subservice: common
 ms.author: joshuapa
 search.audienceType: 
@@ -39,11 +39,6 @@ Legend:
 1. [Build apps](#4--build-apps)
 1. [View and edit plans](#5---view-and-edit-plans)
 1. [View and edit apps](#6--view-and-edit-apps)
-
-
-> [!NOTE]
->
-> Try the new Power Apps experience—an AI-native solution designed to simplify app creation. Effortlessly automate workflows, connect data sources, and speed up development, all without needing advanced coding skills. For more information, see [Overview of the New Power Apps experience (preview)](../../vibe/overview.md).
 
 ### Quick start options
 
@@ -88,7 +83,6 @@ You can also unpin an item by selecting the more button and then select **Unpin*
 ### Discover all
 
 To see all your Power Apps, from the left navigation pane, select **More** > **Discover all**. To keep it pinned, select the ![Pin button.](media/intro-maker-portal/pin-button.png) pin button.
-
 
 ### Move up or move down
 

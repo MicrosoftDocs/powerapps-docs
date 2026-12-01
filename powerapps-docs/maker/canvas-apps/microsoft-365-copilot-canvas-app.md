@@ -6,7 +6,7 @@ ms.service: powerapps
 ms.subservice: canvas-maker
 ms.author: marcsc
 ms.reviewer: joshuapa
-ms.date: 06/09/2026
+ms.date: 11/19/2026
 ms.update-cycle: 180-days
 ms.topic: how-to
 applies_to: 
@@ -90,7 +90,7 @@ Makers can enable or disable Microsoft Copilot for a specific canvas app.
 - Agents you author can't yet use in‑app user context to optimize their responses.
 - Microsoft Copilot in canvas apps supports apps that use either SharePoint or Dataverse as a data source but not both within the same app.
 - During the initial preview phase, for SharePoint, only applications containing a single SharePoint list will return answers to questions.
-- If your canvas app connects to a SharePoint list through an environment variable, Microsoft Copilot won't reference data from that SharePoint list.
+- If your canvas app connects to a SharePoint list through an environment variable, Microsoft Copilot doesn't reference data from that SharePoint list.
 - Microsoft Copilot for canvas apps allows users to view data by using read-only operations. This capability means that users can only view data that matches their queries and can't make any changes. To make changes, customization with an agent is required.
 - Microsoft Copilot for canvas apps isn't available in the Power Apps mobile app.
 

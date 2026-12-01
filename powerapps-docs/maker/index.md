@@ -4,7 +4,8 @@ description: Get an introduction to creating canvas or model-driven apps in Powe
 author: alaug
 ms.subservice: common
 ms.topic: overview
-ms.date: 11/17/2025
+ms.date: 11/19/2026
+ms.collection: bap-ai-copilot
 ms.author: alaug
 ms.reviewer: joshuapa
 searchScope:
@@ -21,12 +22,7 @@ Power Apps is a high-productivity development platform for business apps. It has
 - Model-driven apps
 - Microsoft Dataverse
 
-
-
 Let's learn more about each of these components.
-
-> [!NOTE]
-> Try the new Power Apps experience—an AI-native solution designed to simplify app creation. Effortlessly automate workflows, connect data sources, and speed up development, all without needing advanced coding skills. For more information, see [Overview of the New Power Apps experience (preview)](../vibe/overview.md)
 
 ## Plans
 
@@ -90,7 +86,7 @@ Getting started with model-driven apps is simple. You can begin with these topic
 
 Dataverse allows you to securely store and manage data within a set of standard and custom tables. You can add columns to those tables when you need them.
 
-Start working with Dataverse by reading these topics:
+Start working with Dataverse by reading these articles:
 
 - [Create a custom table](data-platform/data-platform-create-entity.md)
 - [Manage columns](data-platform/data-platform-manage-fields.md)

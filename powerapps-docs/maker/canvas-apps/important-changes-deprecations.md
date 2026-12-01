@@ -2,10 +2,9 @@
 title: Important upcoming changes (deprecations) in canvas apps
 description: Learn about the important changes including deprecation coming soon to canvas apps.
 author: joshuapartlow
-
 ms.topic: article
 ms.custom: 
-ms.date: 01/09/2026
+ms.date: 11/30/2026
 ms.subservice: canvas-maker
 ms.author: tapanm
 ms.reviewer: joshuapa

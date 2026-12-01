@@ -3,7 +3,7 @@ title: Use code view for canvas app controls
 description: Learn how to use the code view in Microsoft Power Apps Studio to understand your canvas app's functionality.
 author: marcelbf
 ms.author: marcelbf
-ms.date: 5/20/2025
+ms.date: 11/30/2026
 ms.topic: how-to
 ms.reviewer: joshuapa
 ms.subservice: canvas-maker

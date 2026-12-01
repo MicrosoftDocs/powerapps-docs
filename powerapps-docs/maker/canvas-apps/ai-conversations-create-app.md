@@ -7,7 +7,7 @@ ms.collection:
   - bap-ai-copilot
   - get started
 ms.reviewer: joshuapa
-ms.date: 04/10/2026
+ms.date: 11/19/2026
 ms.update-cycle: 180-days
 ms.subservice: canvas-maker
 ms.author: tapanm
@@ -64,7 +64,7 @@ Let's create an app to track housekeeping tasks for a hotel so you can see how C
 Copilot creates one or more Dataverse tables with data that includes typical hotel housekeeping tasks.
 
 > [!IMPORTANT]
-> If you don't have the right permissions or access to Dataverse in the environment you're working in, an alert asks you to create the app in your own environment. Make sure you can create the table and app in your environment to continue. If you don't have a personal developer environment, a new one is created for you automatically. For more information, see [Get your developer environment (preview)](../maker-create-environment.md).
+> If you don't have the right permissions or access to Dataverse in the environment you're working in, an alert asks you to create the app in your own environment. Ensure you can create the table and app in your environment to continue. If you don't have a personal developer environment, a new one is created for you automatically. For more information, see [Get your developer environment (preview)](../maker-create-environment.md).
 
 ## Review the table
 
@@ -96,7 +96,7 @@ To change something, enter a brief description of the change in the Copilot pane
 
 The Copilot panel provides three options to help you get started:
 
-- **Create**: Describe tables, columns, rows, and relationships and they'll be generated for you.
+- **Create**: Describe tables, columns, rows, and relationships and it generates them for you.
 - **Import data**: Create tables from Excel or .CSV files, or SharePoint lists.
 - **Change**: Describe the changes you'd like to make.
 
