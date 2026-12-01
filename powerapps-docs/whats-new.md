@@ -6,7 +6,7 @@ ms.subservice: common
 ms.topic: whats-new
 ms.custom: 
 ms.reviewer: joshuapa
-ms.date: 08/14/2024
+ms.date: 11/24/2026
 ms.author: tapanm
 contributors:
   - tapanm-msft

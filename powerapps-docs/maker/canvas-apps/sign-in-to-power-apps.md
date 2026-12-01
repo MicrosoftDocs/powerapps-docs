@@ -5,7 +5,7 @@ author: alaug
 ms.topic: how-to
 ms.collection: get-started
 ms.reviewer: joshuapa
-ms.date: 01/21/2026
+ms.date: 11/30/2026
 ms.subservice: canvas-maker
 ms.author: alaug
 search.audienceType: 
@@ -52,7 +52,7 @@ Environments where you have system administrator or system customizer security r
 > [!TIP]
 > Hover over an environment in the list to see its details.
 
-#### Filter environments by role
+### Filter environments by role
 
 |Filter role  |Power Platform role or description  |
 |---------|---------|
@@ -78,9 +78,9 @@ For more information about environments, see [Environments overview](/power-plat
 
 > [!NOTE]
 >
-> - A **resource tenant** is the Microsoft Entra tenant where an app is expected to exist, and where the user is expected to create and edit the app. For Azure B2B makers, this tenant is different from the tenant their account resides. 
+> - A **resource tenant** is the Microsoft Entra tenant where an app is expected to exist, and where the user is expected to create and edit the app. For Azure B2B makers, this tenant is different from the tenant their account resides.
 > - A **home tenant** is where the user's account resides and authenticates against.
-> - To create and edit apps in a resource tenant, an admin must [follow these steps](/power-platform/admin/invite-users-azure-active-directory-b2b-collaboration#power-apps-support-for-b2b-guest-maker-preview) to give Azure B2B users the prerequisite privileges to build apps. 
+> - To create and edit apps in a resource tenant, an admin must [follow these steps](/power-platform/admin/invite-users-azure-active-directory-b2b-collaboration#power-apps-support-for-b2b-guest-maker-preview) to give Azure B2B users the prerequisite privileges to build apps.
 
 When a user signs into [Power Apps](https://make.powerapps.com), they sign into their **home tenant** - the Microsoft Entra tenant where their credentials are provisioned. After signing in, the user can change the directory they intend to build apps in by selecting the **Switch directory** link as shown here:
 
@@ -90,7 +90,7 @@ The switch directory link opens Power Apps settings with a **Directories** tab t
 
 :::image type="content" source="media/intro-maker-portal/intro_to_maker_portal_switch_directory_2.png" alt-text="Azure B2B Maker - switch tenant.":::
 
-### Frequently asked questions
+### Frequently asked questions about Azure B2B
 
 #### As an Azure B2B maker, why can't I share apps?
 
@@ -109,16 +109,18 @@ No, [https://make.powerapps.com](https://make.powerapps.com) doesn't recognize [
 
 ## Sign in by using Microsoft Account (preview)
 
-Anyone can build Power Apps, even if they don't have a work or school account. Sign up for a Dynamics 365 Sales trial by using a [Microsoft Account](https://account.microsoft.com/) and then use that account to sign in to [Power Apps](https://make.powerapps.com). 
+Anyone can build Power Apps, even if they don't have a work or school account. Sign up for a Dynamics 365 Sales trial by using a [Microsoft Account](https://account.microsoft.com/) and then use that account to sign in to [Power Apps](https://make.powerapps.com).
 
-During the 30-day trial period, you can make and play with as many apps as you like. You can also build apps with Dataverse or other premium connectors. However, if you plan to run these apps beyond the trial period or share them with others, you need to create a (free) Microsoft Entra account. 
+During the 30-day trial period, you can make and play with as many apps as you like. You can also build apps with Dataverse or other premium connectors. However, if you plan to run these apps beyond the trial period or share them with others, you need to create a (free) Microsoft Entra account.
 
 > [!IMPORTANT]
 >
 > - This is a preview feature.
 > - [!INCLUDE[cc_preview_features_definition](../../includes/cc-preview-features-definition.md)] 
 
-### Where can I get a license with Power Apps use rights for my Microsoft Account?
+### Frequently asked questions about Microsoft Accounts
+
+#### Where can I get a license with Power Apps use rights for my Microsoft Account?
 
 The Dynamics 365 Sales free trial includes Power Apps use rights, along with other Dynamics and Power Platform use rights. You can sign up here: [Dynamics 365 free trial](https://www.microsoft.com/dynamics-365/free-trial).
 
@@ -127,7 +129,7 @@ The Dynamics 365 Sales free trial includes Power Apps use rights, along with oth
 > [!NOTE]
 > Not all Power Apps free licenses support Microsoft Account sign-up. The list of free licenses that allow free sign-up is expected to grow over time.
 
-### How do I create model-driven apps and use Dataverse?
+#### How do I create model-driven apps and use Dataverse?
 
 Select or create an environment with Dataverse. You can create Developer environments with Dataverse for free.
 
@@ -135,21 +137,21 @@ Select or create an environment with Dataverse. You can create Developer environ
 1. Select the environment picker. 
 1. In the **Need your own environment?** prompt, select **Try it now** to create an environment with Dataverse. 
 
-### How do I access Power Platform admin center?
+#### How do I access Power Platform admin center?
 
 Power Platform admin center (https://admin.powerplatform.microsoft.com) doesn't support Microsoft Account sign-in. However, your Microsoft Account is associated with a Microsoft Entra tenant and you can provision a Microsoft Entra based identity to use in the Power Platform admin center. 
 
 1. Follow the steps under **How do I create a Microsoft Entra identity with the same administrative privileges as my Microsoft Account?**
 1. Using the newly created Microsoft Entra identity, sign in to [https://admin.powerplatform.microsoft.com](https://admin.powerplatform.microsoft.com). 
 
-### How do I create a Microsoft Entra identity with the same administrative privileges as my Microsoft Account?
+#### How do I create a Microsoft Entra identity with the same administrative privileges as my Microsoft Account?
 
 1.	Sign in to [https://portal.azure.com](https://portal.azure.com). 
 1.	Search for **Microsoft Entra ID**.
 1.	[Add a new user](/azure/active-directory/fundamentals/add-users-azure-active-directory#add-a-new-user). 
 1.	[Associate or add an Azure subscription to your Microsoft Entra tenant](/entra/fundamentals/how-subscriptions-associated-directory#assign-roles). For administrative purposes, assign the same admin role as your Microsoft Account has in Microsoft Entra ID, such as [Power Platform or Dynamics 365](/power-platform/guidance/adoption/pp-admin) admin.
 
-### The free license assigned to my Microsoft Account expired, how can I access Power Apps?
+#### The free license assigned to my Microsoft Account expired, how can I access Power Apps?
 
 If your Microsoft Account is associated with a Microsoft Entra tenant, you can sign in to [Power Apps](https://make.powerapps.com) and edit your apps. However, without an active license you can't play the apps. 
 
@@ -159,11 +161,11 @@ You might proceed with building and running apps by creating a Microsoft Entra i
 
 To create a Microsoft Entra identity with administrative rights, follow the steps under “How do I create a Microsoft Entra identity with the same administrative privileges as my Microsoft Account?”.
 
-### Can I use my Microsoft Account with the Power Platform PowerShell cmdlets?
+#### Can I use my Microsoft Account with the Power Platform PowerShell cmdlets?
 
 No. In the meantime, follow the steps described in the previous questions. Add a new Microsoft Entra identity to the Microsoft Entra tenant associated with your Microsoft Account to use the [Power Platform PowerShell cmdlets](/power-platform/admin/powerapps-powershell). 
 
-### Can I share my apps with other users?
+#### Can I share my apps with other users?
 
 Yes, but you need to add users to the Microsoft Entra tenant associated with your Microsoft Account, assign a license to these users, and then share your app with these users. As an admin, you can assign free licenses to users but these licenses expire. 
 
@@ -176,7 +178,7 @@ Yes, but you need to add users to the Microsoft Entra tenant associated with you
 1. With your Microsoft Entra admin identity, [assign licenses to the users](/azure/active-directory/fundamentals/license-users-groups#assign-licenses-to-users-or-groups) you added to your Microsoft Entra tenant. 
 1. Sign in to [Power Apps](https://make.powerapps.com) to proceed with [sharing your apps to users](share-app-guests.md). 
 
-### Can I run my apps in Power Apps mobile?
+#### Can I run my apps in Power Apps mobile?
 
 Yes. You must launch an app from an app link. Without launching an app directly, Power Apps mobile doesn't support Microsoft Account sign in out of the context of launching an app. 
 

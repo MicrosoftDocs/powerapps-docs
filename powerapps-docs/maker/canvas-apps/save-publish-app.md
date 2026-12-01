@@ -5,7 +5,7 @@ author: amchern
 ms.topic: how-to
 ms.custom: canvas
 ms.reviewer: joshuapa
-ms.date: 05/27/2026
+ms.date: 11/19/2026
 ms.update-cycle: 180-days
 ms.subservice: canvas-maker
 ms.author: emcoope
@@ -15,8 +15,6 @@ contributors:
   - joshuapartlow
   - emcoope-msft
   - amchern
-ms.collection: 
-    - bap-ai-copilot
 reviewer: joshuapartlow
 ---
 
@@ -55,13 +53,13 @@ To change the setting:
    :::image type="content" source="media/save-publish-app/autosave2.png" alt-text="Screenshot of the AutoSave toggle location in Power Apps settings.":::
 
 > [!TIP]
-> Even with AutoSave on, select **Save** before you close the browser tab to make sure your most recent changes are captured.
+> Even with AutoSave on, select **Save** before you close the browser tab to ensure your most recent changes are captured.
 
 ## Publish your app
 
-Publishing your app pushes your latest saved changes to the users you've shared the app with.
+Publishing your app pushes your latest saved changes to the users you shared the app with.
 
-1. On the command bar, select **Publish**. If you have unsaved changes, you're prompted to save first. After you save, select **Publish** again.
+1. On the command bar, select **Publish**. If you have unsaved changes, you're prompted to save them first. After you save, select **Publish** again.
 1. (Optional) Enter a description of what's new in this version.
 1. Select **Publish this version**.
 

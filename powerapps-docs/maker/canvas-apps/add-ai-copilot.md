@@ -10,7 +10,7 @@ ms.collection:
     - bap-ai-copilot
     - get started
 ms.reviewer: joshuapa
-ms.date: 02/23/2026
+ms.date: 11/19/2026
 ms.update-cycle: 180-days
 ms.subservice: canvas-maker
 ms.author: tapanm

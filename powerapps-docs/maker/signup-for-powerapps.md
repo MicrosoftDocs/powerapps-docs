@@ -6,7 +6,7 @@ ms.subservice: common
 ms.topic: how-to
 ms.custom: canvas
 ms.collection: get-started
-ms.date: 01/13/2026
+ms.date: 11/24/2026
 ms.author: alaug
 ms.reviewer: joshuapa
 contributors:
@@ -31,15 +31,16 @@ If you have a Power Apps license or a license through Office 365, you already ha
 > - If you're an administrator, see [Purchase Power Apps for your organization](/power-platform/admin/signup-for-powerapps-admin) or [Power Apps in your organization Q&A](/power-platform/admin/signup-question-and-answer).
 > - Starting January 2020, self-service purchase, subscription, and license management capabilities for Power Platform products (Power BI, Power Apps, and Power Automate) are available for commercial cloud customers in the United States. For more information, including steps to enable or disable self-service purchasing in your organization, see the [Self-service purchase FAQ](/microsoft-365/commerce/subscriptions/self-service-purchase-faq).
 
-## Need an account?  
-If you don't have a work or school account, create a free account with Microsoft Entra and become a low-code developer with Power Apps. To keep building apps after the trial period, opt in to the free [Power Apps Developer Plan](https://powerapps.microsoft.com/developerplan/). 
+## Need an account?
+
+If you don't have a work or school account, create a free account with Microsoft Entra and become a low-code developer with Power Apps. To keep building apps after the trial period, opt in to the free [Power Apps Developer Plan](https://powerapps.microsoft.com/developerplan/).
 
 **Ready to get started?**
 
 1. **[Start your free trial now →](https://powerapps.microsoft.com/)** - Go to PowerApps.com and select **Start free**.
 1. Enter your email. If your email isn't a work or school account, you're prompted to create a free Microsoft Entra account by using [this sign-up experience](https://signup.microsoft.com/get-started/signup?products=83d3609a-14c1-4fc2-a18e-0f5ca7047e46).
 
-If you want to evaluate Power Apps integrations with Microsoft 365, sign up for an [Office 365 trial](https://signup.microsoft.com/get-started/signup?products=ec920d3e-7e24-492d-ba28-79763d637b79) account. 
+If you want to evaluate Power Apps integrations with Microsoft 365, sign up for an [Office 365 trial](https://signup.microsoft.com/get-started/signup?products=ec920d3e-7e24-492d-ba28-79763d637b79) account.
 
 > [!NOTE]
 > If you don't have an organization account or aren't part of a tenant or organization account, you can establish a developer's account through the [Microsoft Developer Program](https://developer.microsoft.com/en-us/microsoft-365/dev-program).
@@ -89,7 +90,6 @@ Whether or not you have a license for Power Apps, start a free 30-day trial per 
     >[!NOTE]
     >For more information, including the steps to enable or disable trial licenses in your organization, see [Block trial licenses commands](/power-platform/admin/powerapps-powershell#block-trial-licenses-commands).
 
-
 ## FAQ
 
 ### What email address can I use?
@@ -101,16 +101,17 @@ You can use a work or school email address, backed by [Microsoft Entra ID](/azur
 |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | <strong>Personal email addresses (for example, `@gmail.com` email address)</strong> <br> <br> You receive a message like the following during signup: <br> <br> `You entered a personal email address: Please enter your work email address so we can securely store your company's data.` <br> <br> or <br> <br> `That looks like a personal email address. Enter your work address so we can connect you with others in your company. And don’t worry. We won’t share your address with anyone.` |                                                                                                        Power Apps doesn't support email addresses provided by consumer email services or telecommunications providers. <br> <br> To complete signup, try again using an email address assigned by your work or school.                                                                                                        |
 |                             **.gov or .mil addresses** <br> <br> You receive a message like the following during signup: <br> <br> `Power Apps unavailable: Power Apps is not available for users with .gov or .mil email addresses at this time. Use another work email address or check back later.` <br> <br> or <br> <br> `We can't finish signing you up. It looks like Microsoft Power Apps isn't currently available for your work or school.`                              |                                                                                                                                                                                Power Apps doesn't support .gov or .mil addresses at this time.                                                                                                                                                                                |
-|                                                                                             **Email address is not an Office 365 ID** <br> <br>  You receive a message like the following during signup: <br> <br> `We can't find you at contoso.com.  Do you use a different ID at work or school? Try signing in with that, and if it doesn't work, contact your IT department.`                                                                                              | Your organization signs in to Office 365 and other Microsoft services with IDs other than email addresses. For example, your email address might be Nancy.Smith@contoso.com, but your ID is nancys@contoso.com. <br> <br> To complete signup, use the ID that your organization has assigned to you for signing in to Office 365 or other Microsoft services.  If you don't know what this is, contact your IT administrator. |
+|                                                                                             **Email address is not an Office 365 ID** <br> <br>  You receive a message like the following during signup: <br> <br> `We can't find you at contoso.com.  Do you use a different ID at work or school? Try signing in with that, and if it doesn't work, contact your IT department.`                                                                                              | Your organization signs in to Office 365 and other Microsoft services with IDs other than email addresses. For example, your email address might be Nancy.Smith@contoso.com, but your ID is nancys@contoso.com. <br> <br> To complete signup, use the ID that your organization assigned to you for signing in to Office 365 or other Microsoft services.  If you don't know what this ID is, contact your IT administrator. |
 
 ### Does the cloud environment I use Power Apps in allow the use of trial licenses? 
-Power Apps trial licenses are available only in the Azure commercial cloud. They aren't available in Azure Government or Microsoft Azure China clouds.
+
+Power Apps trial licenses are available only in the Azure commercial cloud. They're not available in Azure Government or Microsoft Azure China clouds.
 
 ### What happens when my trial expires?
 
 You're prompted to request an extension of the trial or purchase a plan 30 days after the trial starts. You can extend the trial two more times (30 days each)—with a maximum trial period of 90 days. You can find details about all plans on the [pricing page](https://powerapps.microsoft.com/pricing/).
 
-If you don't extend the trial or purchase a plan but you still have another kind of license, you can use all the features of Power Apps that your other license provides. Any data in Dataverse remains unchanged, and any app or flow that uses Dataverse continues to run if your license supports them. If you try to use premium Power Apps features but your existing license doesn't support them (for example, modify a schema or entities in Dataverse), you are prompted to purchase a plan.
+If you don't extend the trial or purchase a plan but you still have another kind of license, you can use all the features of Power Apps that your other license provides. Any data in Dataverse remains unchanged, and any app or flow that uses Dataverse continues to run if your license supports them. If you try to use premium Power Apps features but your existing license doesn't support them (for example, modify a schema or entities in Dataverse), you're prompted to purchase a plan.
 
 ### More questions?
 
