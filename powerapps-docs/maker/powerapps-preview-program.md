@@ -23,7 +23,7 @@ With the Power Apps preview program, you can:
 - **Try out, learn, and dogfood upcoming features**: Many features are rolled out first in the preview program to get feedback. By participating in the preview program, you can learn about new features sooner and provide feedback. Also, you can quickly take advantage of new features as soon as they reach regions where their production apps are created.
 - **Enable business continuity by ensuring current apps continue to work** with the upcoming updates (vNext) of Power Apps.
 
-## Whatin Power Apps is available for preview?
+## What in Power Apps is available for preview?
 
 To access the preview features, you need to be in a preview environment or using a preview URL. We have preview features for the following areas across Power Apps.
 
