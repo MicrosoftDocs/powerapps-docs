@@ -2,9 +2,9 @@
 title: Use SharePoint lists as a data source in Power Apps vibe (preview)
 description: Learn how to connect and add SharePoint lists as data sources in Power Apps vibe (preview). Build apps quickly while using existing SharePoint workflows.
 author: joshuapartlow
-ms.author: yueshu
+ms.author: joshuapa
 ms.reviewer: joshuapa
-ms.date: 04/20/2026
+ms.date: 12/01/2026
 ms.topic: how-to
 ms.subservice: code-apps
 ms.custom: vibe
@@ -15,6 +15,15 @@ reviewer: joshuapartlow
 ---
 
 # Add a SharePoint list in Power Apps vibe (preview)
+
+> [!IMPORTANT]
+> Power Apps Vibe is retiring. Migrate your apps to Copilot Studio or Copilot Cowork to continue editing.
+>
+> - **Through November 30, 2026:** Edit, migrate, or download your Vibe apps.
+> - **December 1–31, 2026:** Migrate or download your apps. Editing in Vibe is no longer available.
+> - **After December 31, 2026:** You can no longer access your Vibe apps.
+>
+> For instructions about how to migrate your app, please see [Migrate apps created with Power Apps Vibe](migrate-apps.md).
 
 [This article is prerelease documentation and is subject to change.]
 
