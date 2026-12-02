@@ -1,7 +1,7 @@
 ---
-title: "Define rollup columns with Power Apps | MicrosoftDocs"
+title: "Define rollup columns with Power Apps"
 description: "Learn how to define rollup columns."
-ms.date: 04/30/2024
+ms.date: 12/01/2026
 ms.topic: how-to
 applies_to: 
   - "Dynamics 365 (online)"
@@ -10,6 +10,7 @@ applies_to:
 author: "Mattp123"
 ms.subservice: dataverse-maker
 ms.author: "matp"
+ms. contributor: shachisaini
 search.audienceType: 
   - maker
 ---
@@ -170,8 +171,9 @@ You should be aware of certain conditions and restrictions when working with rol
 - A rollup can't reference a calculated column that uses another calculated column, even if all the columns of the other calculated column are on the current table.
 - A rollup column doesn't update automatically if it uses a formula column that's dependent on time bound functions `Now()` and `IsUTCToday()`. The online recalculation option (a manual refresh on the form) or **Recalculate** button must be used to calculate the latest rollup column value.
 - The rollup can only apply filters to the source table or related tables, simple columns or noncomplex calculated columns.  
-- A rollup can be done only over related tables with the 1:N relationship. A rollup can't be done over the N:N relationships.  
+- A rollup can be done only over related tables with the 1:N relationship. A rollup can't be done over the N:N relationships.
 - A rollup can't be done over the 1:N relationship for the Activity table or the Activity Party table.  
+- Creating related rows doesn't trigger automatic recalculation of rollup columns that use logical lookup relationships, such as Owning User or Owning Team.
 - The business rules, workflows, or calculated columns always use the last calculated value of the rollup column.  
 - A rollup column is aggregated under the system user context. All users are able to see the same rollup column value. You can control the rollup column visibility with the column level security (FLS), by restricting who can access the rollup column. More information  [Column level security to control access](/dynamics365/customer-engagement/admin/field-level-security). 
 
