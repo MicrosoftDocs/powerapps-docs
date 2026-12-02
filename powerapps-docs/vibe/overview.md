@@ -4,7 +4,7 @@ description: Discover the new AI-native Power Apps vibe code experience. Build a
 author: joshuapartlow
 ms.author: joshuapa
 ms.reviewer: joshuapa
-ms.date: 09/8/2026
+ms.date: 12/01/2026
 ms.topic: concept-article
 ms.custom: 
  - CXT
@@ -16,12 +16,13 @@ reviewer: joshuapartlow
 #  Overview of the new Power Apps vibe experience (preview)
 
 > [!IMPORTANT]
+> Power Apps Vibe is retiring. Migrate your apps to Copilot Studio or Copilot Cowork to continue editing.
 >
-> App building is now available in [Copilot Cowork](/microsoft-365/copilot/cowork/use-cowork#build-apps-with-the-app-skill-frontier) and will soon roll out to Microsoft Copilot Studio. We recommend using these experiences moving forward. For more information, see the [blog post](https://aka.ms/AppsInCopilotStudioBlog).
-
-[This article is prerelease documentation and is subject to change.]
-
-The new Power Apps vibe experience is an AI-native platform that builds solutions to business problems, including requirements, data, and full apps with generated code. You can automate workflows, integrate data sources seamlessly, and accelerate app development without extensive coding knowledge.
+> - **Through November 30, 2026:** Edit, migrate, or download your Vibe apps.
+> - **December 1–31, 2026:** Migrate or download your apps. Editing in Vibe is no longer available.
+> - **After December 31, 2026:** You can no longer access your Vibe apps.
+>
+> For instructions about how to migrate your app, please see [Migrate apps created with Power Apps Vibe](migrate-apps.md).
 
 ## Why choose Power Apps vibe?
 

@@ -4,13 +4,22 @@ description: Learn how Power Apps vibe simplifies app creation by generating pla
 author: joshuapartlow
 ms.author: joshuapa
 ms.reviewer: joshuapa
-ms.date: 07/13/2026
+ms.date: 12/01/2026
 ms.topic: concept-article
 ms.custom: vibe
 reviewer: joshuapartlow
 ---
 
 # Create apps, data, and plans together using vibe (preview)
+
+> [!IMPORTANT]
+> Power Apps Vibe is retiring. Migrate your apps to Copilot Studio or Copilot Cowork to continue editing.
+>
+> - **Through November 30, 2026:** Edit, migrate, or download your Vibe apps.
+> - **December 1–31, 2026:** Migrate or download your apps. Editing in Vibe is no longer available.
+> - **After December 31, 2026:** You can no longer access your Vibe apps.
+>
+> For instructions about how to migrate your app, please see [Migrate apps created with Power Apps Vibe](migrate-apps.md).
 
 
 [This article is prerelease documentation and is subject to change.]
