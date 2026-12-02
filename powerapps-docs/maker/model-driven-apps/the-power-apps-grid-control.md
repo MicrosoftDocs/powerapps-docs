@@ -2,7 +2,7 @@
 title: "Power Apps grid control in Power Apps"
 description: "A control for use with Power Apps that lets users view, open, and edit records from a view or subgrid in model-driven apps."
 ms.custom: ""
-ms.date: 07/22/2026
+ms.date: 12/02/2026
 ms.reviewer: "matp"
 ms.suite: ""
 ms.tgt_pltfrm: ""
@@ -12,7 +12,9 @@ applies_to:
 author: "Jasongre"
 ms.subservice: mda-maker
 ms.author: "matp"
-contributors: JonBaker007
+contributors:
+- JonBaker007
+- Hillaryyaory-microsoft
 search.audienceType: 
   - maker
 ---
@@ -108,6 +110,12 @@ When you configure the Power Apps grid control for a table, all views for that t
 For information about how to customize the Power Apps grid control using extensibility APIs, go to [Customize the editable grid control](/power-apps/developer/component-framework/customize-editable-grid-control).
 
 ## Known issues and limitations
+
+### Record-specific access to secured columns
+
+When access to a secured column is granted for individual records through field sharing (`PrincipalObjectAttributeAccess`), the Power Apps grid control might display a placeholder instead of the value, even when the user can view the value on the record form.
+
+To view secured-column values you are authorized to access, open the record. Values that appear in the grid after opening a record might not remain visible after refreshing the grid.
 
 ### Limitations with card form lists
 
