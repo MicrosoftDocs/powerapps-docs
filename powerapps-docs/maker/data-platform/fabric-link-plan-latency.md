@@ -7,8 +7,9 @@ ms.reviewer: matp
 ms.service: powerapps
 ms.subservice: dataverse-maker
 ms.topic: concept-article
-ms.date: 11/03/2026
+ms.date: 12/02/2026
 ms.custom: template-concept
+ai-usage: ai-assisted
 ---
 # Plan your latency for link to Fabric
 
@@ -98,6 +99,16 @@ Use this guidance if you want to measure sync freshness yourself. Freshness late
 - *Exclude initial-load backfill.* During and shortly after the first full sync, historical rows with old `ModifiedOn` values are written for the first time, which inflates the tail (P95/P99). Measure a steady-state window after the initial load completes, and only count rows modified within that window.
 - *Test in a UAT or test environment first, and simulate your production load pattern.* Before you rely on any latency figure, measure it in a preproduction (UAT or test) environment that reproduces your real production load pattern (change volume, table mix, and burst timing). Run the simulation long enough to reach steady state and capture the P95 tail, so the numbers reflect what production actually does.
 - *Enable in production only after validating in preproduction.* Turn on Link to Fabric in production only after the simulated UAT or test runs confirm that the measured latency meets your freshness requirements. This sequence avoids surprises when real production load arrives.
+
+## Plan storage and costs
+
+Link to Fabric uses compressed Delta Parquet format for the replicated data. As a starting point, plan for additional storage equivalent to approximately 10% to 15% of the source data size for the tables you select. For example, if your `account`, `contact`, and `opportunity` tables have a combined size of 10 GB and you select all three, budget approximately 1.2 to 1.5 GB of additional storage for the analytics replica. This estimate is indicative, not a guaranteed compression ratio or final storage size.
+
+Link to Fabric doesn't charge for compute used for continuous replication. If you have existing storage entitlements, Link to Fabric uses the Dataverse Database capacity included in those entitlements. This storage-based pricing also covers premium features such as Change Data Feed (CDF).
+
+Actual storage consumption varies with the tables you select, the number of columns, the shape of your data, attachments, and binary large objects (blobs). Use the estimate for initial planning, and then review actual capacity consumption in the Power Platform admin center.
+
+To control costs, select only the tables you need. You can [remove tables from the link](fabric-link-to-data-platform.md#remove-tables-from-fabric) later to reduce storage consumption. If you no longer need the link, you can [unlink the environment](fabric-link-to-data-platform.md#manage-link-to-fabric). Unlinking also removes the Fabric lakehouse and its shortcuts.
 
 ## Keep this guidance current
 
