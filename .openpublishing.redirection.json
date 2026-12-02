@@ -10251,6 +10251,16 @@
       "redirect_document_id": false
     },
     {
+      "source_path": "powerapps-docs/maker/data-platform/data-platform-restricted-entities.md",
+      "redirect_url": "https://www.microsoft.com/licensing/guidance/Dynamics-365",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "powerapps-docs/maker/data-platform/data-platform-complex-entities.md",
+      "redirect_url": "https://www.microsoft.com/licensing/guidance/Dynamics-365",
+      "redirect_document_id": false
+    },
+    {
       "source_path": "powerapps-docs/maker/common/ai-app-descriptions-faq.md",
       "redirect_url": "/power-platform/important-changes-coming",
       "redirect_document_id": false
