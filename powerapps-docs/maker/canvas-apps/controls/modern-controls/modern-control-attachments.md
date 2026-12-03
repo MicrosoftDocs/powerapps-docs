@@ -1,10 +1,10 @@
 ---
-title: Attachments modern control in canvas apps (preview) - Power Apps
-description: Add, download, and remove attachments in canvas apps with the modern Attachments control, inside a form or with Power Fx.
+title: Attachments modern control in canvas apps - Power Apps
+description: Add, save, email, and automate file attachments in canvas apps with the generally available modern Attachments control, inside or outside a form.
 author: yogeshgupta698
 ms.topic: reference
 ms.custom: canvas
-ms.date: 11/04/2026
+ms.date: 11/30/2026
 ms.subservice: canvas-maker
 ms.author: yogupt
 ms.reviewer: joshuapa
@@ -14,12 +14,9 @@ search.audienceType:
 reviewer: joshuapartlow
 ---
 
-# Attachments modern control in canvas apps (preview)
+# Attachments modern control in canvas apps
 
-The modern **Attachments** control lets users add, download, and remove files associated with a record. Use it to collect supporting documents for a request, attach receipts to an expense, or review files without leaving your canvas app.
-
-> [!IMPORTANT]
-> This is a preview feature. Preview features aren't meant for production use and might have restricted functionality. These features are available before an official release so that customers can get early access and provide feedback.
+The modern **Attachments** control is generally available. It lets users add, download, and remove files associated with a record, or select files for use outside a form. Use it to collect supporting documents for a request, attach receipts to an expense, send email attachments, or pass a file to a Power Automate flow.
 
 ## Modern and classic attachments
 
@@ -34,7 +31,7 @@ The modern control provides:
 - Per-file events for responding to additions and removals.
 
 > [!IMPORTANT]
-> Adding a file to the control stages it in the app. It doesn't save the file to the data source. Save additions and removals explicitly with **Patch** or **SubmitForm**.
+> Adding a file to the control stages it in the app. It doesn't save or send the file. Save record attachment changes with **Patch** or **SubmitForm**, or pass newly selected files to a connector or flow as shown in the examples.
 
 ## Key properties
 
@@ -83,17 +80,56 @@ Use events to respond to user actions and outputs to save changes or show status
 
 | Property | Description |
 | --- | --- |
-| **Attachments** | The attachment table to save to the record's attachment column. Pass this output directly to **Patch** for attachment columns. For a Dataverse file column, build a single record with **FileName** and **Value** from the selected file, as shown in [Dataverse file column](#dataverse-file-column). |
+| **Attachments** | The attachment table to save to the record's attachment column. Pass this output directly to **Patch** for attachment columns. For a Dataverse file column, build a single record with **FileName** and **Value** from the selected file, as shown in [Dataverse file column](#dataverse-file-column). To read content references from the output, see [Get file content](#get-file-content). |
 | **AttachmentsCount** | The current attachment count, excluding files marked for removal. |
-| **IsUploading** | Whether files are being added to the control's in-memory state. This value isn't confirmation that **Patch** or **SubmitForm** has saved the files. |
+| **IsUploading** | Whether files are being added to the control's in-memory state. This value isn't confirmation that **Patch**, **SubmitForm**, a connector, or a flow has saved or sent the files. |
+| **LastAddedFile** | The most recently added attachment record. Read its **Value** field for the file-content reference and **DisplayName** for the file name. |
+| **LastRemovedFile** | The most recently removed attachment record. |
+| **LastSelectedFile** | The most recently selected attachment record. Read its **Value** field for the file-content reference and **DisplayName** for the file name. |
+| **LastError** | The most recent control error, with **Kind**, **Message**, and **Source** fields. |
 | **OnAddFile** | Actions to run for each added file. Adding multiple files triggers this event once per file, not once per batch. |
 | **OnRemoveFile** | Actions to run when a user removes an attachment. |
-| **OnSelect** | Actions to run when a user selects a file. The default action downloads or opens the file; you can customize the action. |
-| **OnError** | Actions to run when adding a file fails, such as when the file exceeds a configured limit. Handle data-source save failures separately. |
+| **OnUndoRemoveFile** | Actions to run when a user restores an attachment marked for removal. |
+| **OnSelect** | Actions to run when a user selects a file. The control also downloads or opens the file. |
+| **OnError** | Actions to run when adding or downloading a file fails, such as when the file exceeds a configured limit. Handle data-source save failures separately. |
+
+### Attachment record fields
+
+Starting with control version 1.5.0, **Attachments** has a stable table schema, and **LastAddedFile**, **LastRemovedFile**, and **LastSelectedFile** have the same record schema. These fields are available in Power Fx even when **Items** is `Blank()` or an empty table.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| **Id** | Text | The attachment identifier. |
+| **DisplayName** | Text | The file name to display or pass to a connector's file-name parameter. |
+| **AbsoluteUri** | Hyperlink | The data-source URI for a saved attachment, when available. A newly selected, unsaved file doesn't have a data-source URI. |
+| **Value** | Hyperlink | The file-content reference. For newly selected files, pass this value to a connector's binary-content parameter, as shown in the email and flow examples. It isn't a separate **ContentBytes** field on the control. |
+
+The **OnAddFile**, **OnRemoveFile**, **OnUndoRemoveFile**, and **OnSelect** events also expose a scoped **File** record with these fields. For example, set **OnAddFile** to `Notify("Added " & File.DisplayName, NotificationType.Information)` to identify each added file. The **File** parameter is available only inside its event formula.
+
+Use **DisplayName**, not **Name**, when reading the modern control's output. Map **DisplayName** to **Name**, **FileName**, or **name** only when the destination requires that field name.
+
+### Get file content
+
+Read the **Value** field of an attachment record to pass its file content to a connector. For a standalone modern **Attachments** control named `Attachments1` with **Items** set to `Blank()`, use these expressions for newly selected files:
+
+| Output | File-content expression | When to use it |
+| --- | --- | --- |
+| **Attachments** | `First(Attachments1.Attachments).Value` | Get the first file's content reference after checking that **Attachments** isn't empty. To process every file, iterate over the table as shown in [Send email with attachments](#send-email-with-attachments). |
+| **LastAddedFile** | `Attachments1.LastAddedFile.Value` | Get the content reference for the most recently added file. |
+| **LastSelectedFile** | `Attachments1.LastSelectedFile.Value` | Get the content reference for the file the user most recently selected in the control. |
+
+Use the matching record's **DisplayName** field for its file name, such as `Attachments1.LastAddedFile.DisplayName`. Wait until **IsUploading** is `false` before processing the staged files. **LastAddedFile** and **LastSelectedFile** are blank until the corresponding action occurs and are cleared when the control resets or **Items** changes.
+
+Inside **OnAddFile**, **OnRemoveFile**, **OnUndoRemoveFile**, or **OnSelect**, use the scoped `File.Value` and `File.DisplayName` to work with that event's file. Process an unsaved file before removing it: removal releases its local content, so don't use **LastRemovedFile.Value** to retrieve a removed unsaved file.
+
+**Value** is a file-content reference, not a raw base64 text output. Pass it directly to the destination's binary-content parameter: **ContentBytes** for Outlook email attachments or **contentBytes** for a Power Apps (V2) flow's **File** input. The [email example](#send-email-with-attachments) and [flow example](#pass-an-attachment-to-a-power-automate-flow) show the required records.
+
+> [!NOTE]
+> A saved attachment's **Value** or **AbsoluteUri** can be a data-source URL rather than inline file content. Retrieve its content with the data source's connector, such as SharePoint **Get attachment content**, before sending or copying an existing saved attachment. Don't pass the URL as the file's bytes.
 
 ## Examples
 
-The following examples cover Dataverse attachments, a Dataverse file column, and SharePoint attachments. Before you begin, enable [modern controls and themes](overview-modern-controls.md) in your canvas app.
+The following examples cover Dataverse attachments, a Dataverse file column, SharePoint attachments, email, and Power Automate. They use the modern **Attachments** control version 1.5.0 or later. Before you begin, enable [modern controls and themes](overview-modern-controls.md) in your canvas app.
 
 ### Dataverse attachments
 
@@ -138,7 +174,7 @@ This example uploads a file to an existing record without a form. It uses a Data
                DocumentsGallery.Selected,
                {
                    'Document File': {
-                       FileName: First(FileUpload1.Attachments).Name,
+                       FileName: First(FileUpload1.Attachments).DisplayName,
                        Value: First(FileUpload1.Attachments).Value
                    }
                }
@@ -152,7 +188,7 @@ This example uploads a file to an existing record without a form. It uses a Data
 
 5. Run the app, select a record, choose a file, and select **Save file**. Check the record's **Document File** column to confirm the upload.
 
-The formula maps the selected file's **Name** to **FileName** and its **Value** to the file content. Saving replaces any file already in that column. After a successful save, it clears the staged upload. Clearing the upload control doesn't delete a file already stored in the column.
+The formula maps the selected file's **DisplayName** to **FileName** and its **Value** to the file content. Saving replaces any file already in that column. After a successful save, it clears the staged upload. Clearing the upload control doesn't delete a file already stored in the column.
 
 ### SharePoint attachments
 
@@ -195,11 +231,11 @@ For **Patch** error handling, see [IfError, IsError, IsBlankOrError, and Error f
 
 #### Example YAML
 
-The following control definition uses the SharePoint connection and `RequestsGallery` from this example. It accepts PDF and Word files, limits uploads to five files of 10 MB each, and disables editing when no request is selected. Use the **Save attachments** button and formula above to persist changes; this YAML only defines the attachment control.
+The following control definition uses the SharePoint connection and `RequestsGallery` from this example. It accepts PDF and Word files, limits uploads to five files of 10 MB each, and disables editing when no request is selected. Use the **Save attachments** button and preceding formula to persist changes; this YAML only defines the attachment control.
 
 ```yaml
 - Attachments1:
-    Control: ModernAttachments@1.4.0
+    Control: ModernAttachments@1.5.0
     Properties:
       Items: =RequestsGallery.Selected.Attachments
       MaxAttachments: =5
@@ -213,6 +249,106 @@ The following control definition uses the SharePoint connection and `RequestsGal
       Height: =300
       OnError: =Notify(Self.LastError.Message, NotificationType.Error)
 ```
+
+### Send email with attachments
+
+Use a standalone control to select new files and send them with the [Office 365 Outlook connector](../../connections/connection-office365-outlook.md). You don't need to save the files to SharePoint or Dataverse first.
+
+1. Add an **Office 365 Outlook** connection to your app and sign in with an account that can send email.
+2. Insert a modern **Attachments** control named `EmailAttachments`. Set **Items** to `Blank()`, **MaxAttachments** to `3`, and **MaxAttachmentSize** to `5`.
+3. Add a **Send email** button. Set its **DisplayMode** to `If(EmailAttachments.IsUploading, DisplayMode.Disabled, DisplayMode.Edit)`.
+4. Set the button's **OnSelect** property to the following formula. Replace `reviewer@contoso.com` with your test recipient's email address.
+
+   ```power-fx
+   If(
+       IsEmpty(EmailAttachments.Attachments),
+       Notify("Choose at least one file before sending.", NotificationType.Warning),
+       IfError(
+           Office365Outlook.SendEmailV2(
+               "reviewer@contoso.com",
+               "Documents for review",
+               "Please review the attached files.",
+               {
+                   Attachments: ForAll(
+                       EmailAttachments.Attachments As Attachment,
+                       {
+                           Name: Attachment.DisplayName,
+                           ContentBytes: Attachment.Value
+                       }
+                   )
+               }
+           ); true,
+           Notify("Email couldn't be sent. " & FirstError.Message, NotificationType.Error),
+           Reset(EmailAttachments);
+           Notify("Email sent.", NotificationType.Success)
+       )
+   )
+   ```
+
+5. Run the app, select a small test file, and select **Send email**. Open the received email and its attachment to confirm both the file name and content.
+
+The formula maps each selected file to the **Name** and **ContentBytes** fields required by [Send an email (V2)](/connectors/office365/#send-an-email-v2). It clears the selection only after the connector call succeeds. If the call fails, it reports the error and keeps the selected files.
+
+The example limits aren't service limits. The combined message size, including encoding overhead, must fit the connector and mailbox limits. Your organization's data policies also apply.
+
+### Pass an attachment to a Power Automate flow
+
+This example sends one newly selected file to a flow that creates a file in a SharePoint document library. A document library file is different from a list item attachment.
+
+#### Create the flow
+
+Create a flow named `SaveAttachment` in the same environment as your app. For more information, see [Use the Power Automate pane](../../working-with-flows.md).
+
+1. Use the **Power Apps (V2)** trigger. Add one **File** input. This example assumes it's the first and only input, with the generated parameter name `file`.
+2. Add the SharePoint **Create file** action. Select a **Site Address** and **Folder Path** that the flow's connection can write to.
+3. For **File Name**, select the file-name dynamic content from the trigger. For **File Content**, select the file-content dynamic content from the trigger. Don't pass the file's URI as text in place of its content.
+4. After **Create file**, add **Respond to a Power App or flow**. Add a **Yes/No** output named `saved` and set it to `true`. Keep the default run-after behavior so this response runs only when file creation succeeds.
+5. Save the flow. Add it to the app from the **Power Automate** pane. If you change the inputs or response later, refresh the flow in that pane before updating the app's formula.
+
+#### Call the flow from the app
+
+Use a separate standalone control so this example doesn't include attachments already saved to a record.
+
+1. Insert a modern **Attachments** control named `FlowAttachments`. Set **Items** to `Blank()`, **MaxAttachments** to `1`, and **MaxAttachmentSize** to `10`.
+2. Add a **Save to SharePoint** button. Set its **DisplayMode** to `If(FlowAttachments.IsUploading, DisplayMode.Disabled, DisplayMode.Edit)`.
+3. Set the button's **OnSelect** property to:
+
+   ```power-fx
+   If(
+       IsEmpty(FlowAttachments.Attachments),
+       Notify("Choose a file before starting the flow.", NotificationType.Warning),
+       IfError(
+           With(
+               {
+                   result: SaveAttachment.Run(
+                       {
+                           file: {
+                               name: First(FlowAttachments.Attachments).DisplayName,
+                               contentBytes: First(FlowAttachments.Attachments).Value
+                           }
+                       }
+                   )
+               },
+               If(
+                   result.saved,
+                   Reset(FlowAttachments);
+                   Notify("File saved to SharePoint.", NotificationType.Success),
+                   Notify("The flow didn't confirm that the file was saved.", NotificationType.Error)
+               )
+           ),
+           Notify("File couldn't be saved. " & FirstError.Message, NotificationType.Error)
+       )
+   )
+   ```
+
+4. Run the app, select a small test file, and select **Save to SharePoint**. Check the flow's run history, then open the file in the document library to confirm its name and content.
+
+The **File** input accepts a record with **name** and **contentBytes** fields. Map the control's **DisplayName** to **name** and **Value** to **contentBytes**. Use the parameter names and argument order shown by your flow's **Run** function if your trigger differs from this example.
+
+The formula clears the selection only after the flow confirms file creation. If the call fails or times out, check the flow's run history and destination before retrying; the file might already have been created. Configure the flow's connections, run-only permissions, and file limits for the app's users.
+
+> [!NOTE]
+> The email and flow examples use newly selected files with **Items** set to `Blank()`. For the output expressions and guidance on existing saved attachments, see [Get file content](#get-file-content).
 
 ## File limits, removal, and duplicate names
 
@@ -238,4 +374,6 @@ Explain these behaviors to your app's users:
 - [Classic Attachments control](../control-attachments.md).
 - [Form modern control](modern-control-form.md).
 - [Patch function](/power-platform/power-fx/reference/function-patch).
+- [Use the Power Automate pane](../../working-with-flows.md).
+- [Office 365 Outlook connector](../../connections/connection-office365-outlook.md).
 - [Modern controls overview](overview-modern-controls.md).
