@@ -261,6 +261,8 @@
     items:
     - name: Migrate apps from Power Apps vibe
       href: ../vibe/migrate-apps.md
+    - name: Download your app's source code with PowerShell
+      href: ../vibe/docs-download-app-source-powershell.md
     - name: Convert a vibe app to a code app
       href: ../vibe/convert-vibe-to-code.md
   - name: Overview
