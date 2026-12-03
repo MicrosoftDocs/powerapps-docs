@@ -23,7 +23,7 @@ reviewer: joshuapartlow
 > - **December 1–31, 2026:** Migrate or download your apps. Editing in Vibe is no longer available.
 > - **After December 31, 2026:** You can no longer access your Vibe apps.
 >
-> For instructions about how to migrate your app, please see [Migrate apps created with Power Apps Vibe](migrate-apps.md).
+> For instructions about how to migrate your app, please see [Migrate apps created from Power Apps Vibe](migrate-apps.md).
 
 [This article is prerelease documentation and is subject to change.]
 
