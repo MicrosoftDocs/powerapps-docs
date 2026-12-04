@@ -86,7 +86,7 @@ Makers can enable or disable Microsoft Copilot for a specific canvas app.
 
 Enabling Microsoft Copilot at the environment and app levels doesn't guarantee that the **Copilot** button appears in every app. Check the [prerequisites](#prerequisites) and [known limitations](#known-limitations), including the app's data sources.
 
-For apps that connect to SharePoint, the number of connected lists can affect whether the **Copilot** button appears. This availability restriction is separate from the single-list preview limitation for answering questions about SharePoint data. It isn't a general limit on the number of SharePoint data sources a canvas app can use.
+If your app connects to more than five SharePoint lists, the **Copilot** button doesn't appear, even when Microsoft Copilot is enabled at the environment and app levels. This five-list visibility limit is separate from the single-list preview limitation for answering questions about SharePoint data. It isn't a general limit on the number of SharePoint data sources a canvas app can use.
 
 After changing the app setting, save and publish the app, and then reopen the published app. If the button still doesn't appear after you check the prerequisites and limitations, contact your administrator or Microsoft Support.
 
@@ -99,7 +99,7 @@ After changing the app setting, save and publish the app, and then reopen the pu
 - Agents you author can't yet use in‑app user context to optimize their responses.
 - Microsoft Copilot in canvas apps supports apps that use either SharePoint or Dataverse as a data source but not both within the same app.
 - During the initial preview phase, for SharePoint, only applications containing a single SharePoint list will return answers to questions.
-- The number of connected SharePoint lists can also affect whether the **Copilot** button appears. For more information, see [If the Copilot button doesn't appear](#if-the-copilot-button-doesnt-appear).
+- The **Copilot** button doesn't appear in apps connected to more than five SharePoint lists. Meeting this visibility limit doesn't change the single-list preview limitation for answering questions. For more information, see [If the Copilot button doesn't appear](#if-the-copilot-button-doesnt-appear).
 - If your canvas app connects to a SharePoint list through an environment variable, Microsoft Copilot doesn't reference data from that SharePoint list.
 - Microsoft Copilot for canvas apps allows users to view data by using read-only operations. This capability means that users can only view data that matches their queries and can't make any changes. To make changes, customization with an agent is required.
 - Microsoft Copilot for canvas apps isn't available in the Power Apps mobile app.

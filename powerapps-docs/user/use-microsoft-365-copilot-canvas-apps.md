@@ -85,7 +85,7 @@ One of the benefits of @ mentioning an agent is that you can add or remove it fr
 
 - Microsoft Copilot in canvas apps supports apps that use either SharePoint or Dataverse as a data source but not both within the same app.
 - During the initial preview phase, for SharePoint, only applications containing a single SharePoint list will return answers to questions.
-- The number of connected SharePoint lists can also affect whether the **Copilot** button appears, even when Microsoft Copilot is enabled for the app. This is separate from the single-list preview limitation for answering questions.
+- The **Copilot** button doesn't appear in apps connected to more than five SharePoint lists, even when Microsoft Copilot is enabled for the app. Meeting this visibility limit doesn't change the single-list preview limitation for answering questions.
 - If your canvas app connects to a SharePoint list through an environment variable, Microsoft Copilot responses will not reference data from that SharePoint list.
 - Microsoft Copilot for canvas apps allows users to view data by using read-only operations. This capability means that users can only view data that matches their queries and can't make any changes. To make changes, customization with an agent is required.
 - Microsoft Copilot for canvas apps isn't available in the Power Apps mobile app.
