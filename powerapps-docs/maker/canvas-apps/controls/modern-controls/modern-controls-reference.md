@@ -28,7 +28,7 @@ Before implementing modern controls in your app, review the overview of modern c
 
 ## Modern controls
 
-**[Attachments (preview)](modern-control-attachments.md)** - Add, download, and remove record attachments inside a form or save them directly with Power Fx.
+**[Attachments](modern-control-attachments.md)** - Add, download, and remove record attachments, send selected files by email, or pass a file to a Power Automate flow.
 
 **[Avatar](modern-control-avatar.md)** – A control that shows a graphic representation of a user, team, or entity.
 
