@@ -1,7 +1,7 @@
 ---
 title: Add and configure the timeline control in Power Apps
 description: Learn how to add and configure the timeline control in model-driven apps to display activities, notes, posts, and other records on a form.
-ms.date: 04/24/2026
+ms.date: 12/04/2026
 author: lalexms
 ms.author: laalexan
 ms.reviewer: matp
@@ -591,7 +591,7 @@ You can create custom tables that display on a timeline. Learn more in [Display 
 
 Power platform administrators can configure the file types that are blocked from being added as file attachments to records, including records in a timeline.
 
-1. Find the **Set blocked file extensions for attachments** systems setting. Learn more in [Open the System Settings dialog box General tab](/power-platform/admin/system-settings-dialog-box-general-tab#open-the-system-settings-dialog-box).
+1. Find the **Set blocked file extensions for attachments** systems setting. Learn more in [Open the System Settings dialog box General tab](/power-platform/admin/system-settings-dialog-box-general-tab#open-the-system-settings-general-tab).
 1. In the text box of blocked file attachments, type the file extension type you want to block for attachments (for example, ".pdf"). Separate file types with a semi-colon.
 1. Select **OK**.
   
