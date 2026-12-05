@@ -4,7 +4,7 @@ description: Learn how to use Microsoft Copilot to gain insights about the data 
 author: devkeydet
 ms.component: pa-user
 ms.topic: overview
-ms.date: 10/29/2026
+ms.date: 12/03/2026
 ms.update-cycle: 180-days
 ms.subservice: end-user
 ms.author: mijosh
@@ -15,6 +15,7 @@ search.audienceType:
   - enduser
 ms.collection: 
     - bap-ai-copilot 
+ai-usage: ai-assisted
 ---
 
 # Use Microsoft Copilot in canvas apps (preview)
@@ -40,6 +41,8 @@ A maker must enable Microsoft Copilot in your application before it becomes visi
 After Microsoft Copilot is enabled, access it through the Copilot button near the upper-right corner of the page.
 
 :::image type="content" source="/power-apps/user/media/microsoft-365-copilot-button-canvas.png" alt-text="Screenshot that shows the Copilot button on a page.":::
+
+If the **Copilot** button doesn't appear, check that you have a Microsoft 365 Copilot license, and ask your app maker or administrator to check the environment settings, app settings, and data-source limitations. For more information, see [If the Copilot button doesn't appear](../maker/canvas-apps/microsoft-365-copilot-canvas-app.md#if-the-copilot-button-doesnt-appear).
 
 ## Use Microsoft Copilot to ask questions
 
@@ -82,6 +85,7 @@ One of the benefits of @ mentioning an agent is that you can add or remove it fr
 
 - Microsoft Copilot in canvas apps supports apps that use either SharePoint or Dataverse as a data source but not both within the same app.
 - During the initial preview phase, for SharePoint, only applications containing a single SharePoint list will return answers to questions.
+- The **Copilot** button doesn't appear in apps connected to more than five SharePoint lists, even when Microsoft Copilot is enabled for the app. Meeting this visibility limit doesn't change the single-list preview limitation for answering questions.
 - If your canvas app connects to a SharePoint list through an environment variable, Microsoft Copilot responses will not reference data from that SharePoint list.
 - Microsoft Copilot for canvas apps allows users to view data by using read-only operations. This capability means that users can only view data that matches their queries and can't make any changes. To make changes, customization with an agent is required.
 - Microsoft Copilot for canvas apps isn't available in the Power Apps mobile app.
