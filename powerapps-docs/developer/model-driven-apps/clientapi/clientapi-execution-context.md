@@ -94,6 +94,39 @@ function onLoad(executionContext) {
 }
 ```
 
+### Accessing contexts reliably
+
+You may not notice any errors with asynchronous use of contexts, depending on how fast the async action completes and what the user does. However, be aware of the possibility of unexpected results. Because of the complications with dealing with asynchronous events, we recommend the synchronous use of contexts as far as possible.
+
+For example, instead of reading from the context after the async action:
+
+```JavaScript
+function badOnLoad(executionContext) {
+    someAsyncFunction.then(() => {
+        // This may not give the expected form id because formContext might have changed after someAsyncFunction completes
+        const formId = executionContext.getFormContext().getFormId();
+        console.log(`Form id is: ${formId}`);
+    });
+}
+```
+
+Read from the context before starting an async action:
+
+```JavaScript
+function goodOnLoad(executionContext) {
+   const formId = executionContext.getFormContext().getFormId();
+   someAsyncFunction.then(() => {
+       // formId was read outside of async code and won't change unexpectedly
+       console.log(`Form id is: ${formId}`);
+   });
+}
+```
+
+You can also consider alternatives to Client API:
+- [Business rules](../../../maker/model-driven-apps/create-business-rules-recommendations-apply-logic-form.md) to set column values, validate them, and more.
+- [Custom pages](../../../maker/model-driven-apps/add-page-to-model-app.md) to create your own form.
+- [Power Apps component framework](../../component-framework/code-components-model-driven-apps.md) for custom controls.
+
 
 ### Related articles
 
