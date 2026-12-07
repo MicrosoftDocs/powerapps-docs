@@ -6,7 +6,7 @@ ms.author: ruchidixit
 ms.reviewer: smurkute
 ms.service: powerapps
 ms.subservice: mobile
-ms.date: 10/30/2026
+ms.date: 12/07/2026
 ms.topic: how-to
 ai-usage: ai-assisted
 search.audienceType:
@@ -189,11 +189,12 @@ The tunnel is authenticated and deleted when the development server exits. Don't
 
 ## Step 9: Update the app
 
-Use the following commands to refine the app. Each update is recorded in `memory-bank.md`.
+Use the following commands in your coding agent to refine the app or check its dependencies.
 
 | Command | Description |
 |----------|----------|
 | `/edit-app "..."` | Updates the plan, applies changes, rebuilds affected screens, and refreshes `preview.html`. |
+| `/check-updates` | [Check for compatible template and dependency updates](check-for-updates.md) and review a native upgrade in a test copy before applying it. |
 | `/add-dataverse` | Extends the schema and regenerates typed services. |
 | `/add-native camera` | Adds a typed wrapper for a supported native capability. |
 | `/add-connector` | Adds a Power Platform connector by using `npx power-apps add-data-source`. |

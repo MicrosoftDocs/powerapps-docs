@@ -4,8 +4,9 @@ description: Troubleshoot Native mobile issues fast. Resolve "plugin source was 
 author: shwetamurkute
 ms.author: ruchidixit
 ms.reviewer: smurkute
-ms.date: 09/07/2026
+ms.date: 12/07/2026
 ms.topic: troubleshooting-problem-resolution
+ai-usage: ai-assisted
 ---
 
 # Troubleshoot issues in the native mobile app (preview)
@@ -35,3 +36,12 @@ This article helps you troubleshoot common issues in Power Apps native mobile ap
 |The agent doesn't recognize a command|Some hosts namespace plugin commands. Try `/mobile-app:create-mobile-app` instead of `/create-mobile-app`. Run `/help` to see the command list that your installed version actually exposes.|
 |Controls, connectors, or data sources are missing|- Confirm that the plugin is connected to the intended app and environment. <br> - Add the required connectors and data sources, then ask your agent to list them again. <br> - Check whether organizational data policies restrict what's available.|
 |Generation stopped partway through|Re-run the same command from the same folder. The agent reads `memory-bank.md` and resumes from where it stopped rather than starting over.|
+
+## Project updates
+
+If [`/check-updates`](check-for-updates.md) stops, use the reason in the agent's summary to decide what to do next:
+
+- **No supported upgrade is available.** Keep the existing app. An npm package can be available before there's a matching template or a supported upgrade from your version. Don't force-install the newest Expo or React Native packages or change the project's recorded template version by hand.
+- **A legacy app has no recorded native runtime version.** If the agent can't identify a supported migration, [move the app to a new template folder](check-for-updates.md#move-a-legacy-app-to-a-new-template-folder) without changing the original.
+- **Your changes conflict with the proposed update.** Review the affected files and the proposed fix in the test copy. Run the checks again before approving the changes for your original app.
+- **A previous update was interrupted.** Keep the backup and recovery files. Follow the recovery instructions for that project before starting another update.
