@@ -159,6 +159,8 @@ The time required depends on the complexity of the app. Apps that include Datave
 
 The app loads on the device and supports hot reload. Changes made to files in the `app/` directory appear without a full rebuild. Keep the development server running while you test.
 
+If the QR code doesn't appear or scanning it doesn't open the app, [diagnose startup and QR code problems](troubleshoot-native-apps.md#diagnose-startup-and-qr-code-problems). You don't need a running app to start that check.
+
 ### Connect through a dev tunnel
 
 If the app doesn't load after you scan the QR code, network restrictions might be blocking the connection between your device and computer. Use a private dev tunnel to connect over HTTPS instead of the local network:
@@ -199,7 +201,7 @@ Use the following commands in your coding agent to refine the app or check its d
 | `/add-native camera` | Adds a typed wrapper for a supported native capability. |
 | `/add-connector` | Adds a Power Platform connector by using `npx power-apps add-data-source`. |
 | `/preview-screens` | Regenerates the static HTML preview without dev server. |
-| `/debug-app "<symptom>"` | Diagnoses issues in a running app by using dev server output. |
+| `/debug-app "<symptom>"` | [Diagnose startup failures or trace a problem in a running native app](troubleshoot-native-apps.md#debug-a-native-mobile-app). Add `--no-fix` to inspect without editing the app. |
 
 ## Step 10: Deploy your app
 

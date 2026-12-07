@@ -51,6 +51,8 @@ Review the final summary for changed and skipped packages, checks that ran, and 
 
 [Run the app on a device](quickstart-native-apps.md#step-8-run-the-app-on-a-device) and try the workflows that matter to your users. For example, if the app supports offline work, test it without a network connection. Passing the local checks doesn't verify device behavior.
 
+If the app won't start or a workflow fails after the update, [diagnose the symptom with the debugger](troubleshoot-native-apps.md#debug-a-native-mobile-app) before trying another update.
+
 If the update changes the native runtime, use a compatible version of Power Apps Mobile Preview to test it. [Deployment and creating a new installable package](quickstart-native-apps.md#step-10-deploy-your-app) are separate steps.
 
 ## Move a legacy app to a new template folder
