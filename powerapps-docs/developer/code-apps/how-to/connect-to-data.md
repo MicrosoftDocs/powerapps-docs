@@ -3,7 +3,7 @@ title: "How to: Connect Your Code App to Data"
 description: "Learn how to connect your code app to data with Power Platform connectors, add tabular or nontabular sources, and call generated services."
 ms.author: jordanchodak
 author: jordanchodakWork
-ms.date: 11/24/2026
+ms.date: 12/07/2026
 ms.reviewer: jdaly
 ms.topic: how-to
 ai-usage: ai-assisted
@@ -61,6 +61,29 @@ When you add the data sources to the app, the process automatically generates a 
 
 > [!TIP]
 > In an interactive terminal, run [`pa app add data-source`](../reference/cli.md#pa-app-add-data-source) without parameters to answer prompts. For connector-backed tabular data sources, the CLI lists available connections, datasets, and tables. For native Dataverse, enter the table logical name and Dataverse organization URL. [Learn more about using `pa app add data-source`](../reference/cli.md#pa-app-add-data-source-remarks).
+
+### Define the response type for a custom connector operation
+
+The generated TypeScript service gets its result type from the operation's response schema, not from a live API call. If an operation returns JSON but doesn't declare the response body, the generated result can be `void`. That describes the generated type; it doesn't mean the request failed or the API returned no data. Seeing a response in a canvas app or on the connector's **Test** tab doesn't supply the missing type.
+
+For each operation whose response you want to use as typed data, define the successful response in the connector's OpenAPI definition. For example, if `GetAttachments` returns an array of objects with a `fileName` field, the operation can declare:
+
+```yaml
+responses:
+  '200':
+    description: The attachments for this item.
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          fileName:
+            type: string
+```
+
+Match the actual response: if the API wraps the array in an object, describe that object instead. You can also reference a reusable schema from the response. An operation that intentionally returns no body, such as `204 No Content`, doesn't need an invented model.
+
+[Update and test the connector definition](/connectors/custom-connectors/define-blank#step-3-create-the-connector-definition), then [refresh the registered data source](../reference/cli.md#pa-app-refresh-data-source) to regenerate its models and services. For example, run `pa app refresh data-source --name Attachments` if `Attachments` is the registered data source name. Check the regenerated method's result type and type-check the consuming code. Don't edit generated files by hand.
 
 ### Add a non-tabular data source
 

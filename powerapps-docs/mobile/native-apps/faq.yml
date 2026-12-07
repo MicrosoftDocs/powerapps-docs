@@ -1,0 +1,98 @@
+### YamlMime:FAQ
+metadata:
+  title: Frequently asked questions about Power Apps native mobile apps (preview)
+  description: Find answers about connector response types, publishing and wrapping a native mobile app, private device testing, supported hardware, and third-party notices.
+  author: shwetamurkute
+  ms.author: ruchidixit
+  ms.reviewer: smurkute
+  ms.service: powerapps
+  ms.subservice: mobile
+  ms.topic: faq
+  ms.date: 12/07/2026
+  ai-usage: ai-generated
+title: Frequently asked questions about Power Apps native mobile apps (preview)
+summary: |
+  [!INCLUDE [cc-beta-prerelease-disclaimer](../../includes/cc-beta-prerelease-disclaimer.md)]
+
+  These answers apply to standalone React Native apps built with the Power Platform mobile-app plugin. A canvas app running in Power Apps mobile or packaged with Wrap is a different app type.
+sections:
+  - name: Connectors and deployment
+    questions:
+      - question: Why is a custom connector result typed as void when the API returns data?
+        answer: |
+          The generated TypeScript service uses the response schema for that operation. For a typed result, describe the successful response body in the custom connector definition, test the operation, and refresh the app's registered data source. Updating only the mobile runtime connector map doesn't regenerate the service's return type. See [Define the response type for a custom connector operation](../../developer/code-apps/how-to/connect-to-data.md#define-the-response-type-for-a-custom-connector-operation) for an example.
+
+      - question: How do I get an app ID before creating a Wrap project?
+        answer: |
+          Follow [Step 10 of the native app quickstart](quickstart-native-apps.md#step-10-deploy-your-app). The first successful push assigns the **Power Apps app ID**. Rebuild and push with that ID before you wrap the app in the same environment. You don't create the Power Apps app ID by creating a Wrap project or by entering your Entra client ID. If `/deploy` can't verify the target base before the first push, resolve that prerequisite with your administrator or Power Apps support rather than inserting placeholder metadata.
+
+      - question: What should I check if push reports a missing dist directory or entry point?
+        answer: |
+          Push uploads a **built** app; it doesn't create the missing files. From the project root, check the build scripts in `package.json` and the upload path and entry point in `power.config.json`. The grouped `pa` CLI uses `buildPath` and `buildEntryPoint`; older projects can use `distPath`. Don't create an empty `dist` folder or change the app ID to get past the error.
+
+          For example, native template package `0.1.4` with host `1.0.4` produces these outputs:
+
+          - `npm run bundle:web`: `dist-web/index.html` and its web assets.
+          - `npm run bundle:android`: `dist/index.android.bundle.hbc` and `dist/powerapps-customer-assets-android/`.
+          - `npm run bundle:ios`: `dist/main.jsbundle.hbc` and `dist/powerapps-customer-assets-ios/`.
+
+          `/deploy` stages the **contents** of the web output, both native bundles, and both asset directories (including their manifests) into the configured upload directory. For example, if `buildPath` is `dist` and the entry point is `index.html`, check for `dist/index.html`, not `dist/dist-web/index.html`. A web build alone isn't enough. Use your installed template's scripts and paths if they differ.
+
+          The mobile-app plugin uses the project's installed npm-based Power Apps CLI; you don't need a separate global PAC CLI for this workflow. For projects that intentionally use `pac code push`, see the [PAC CLI code reference](/power-platform/developer/cli/reference/code). If all expected files exist and an assertion persists, report the template and CLI versions, the failing step, and the sanitized error.
+
+  - name: Test and update a signed package
+    questions:
+      - question: Does successful sign-in through the preview QR code prove sign-in works in the wrapped app?
+        answer: |
+          No. Preview lets you exercise your app code, but the signed package has its own app identity, redirect configuration, and signing credentials. Test the actual package with an authorized account from each tenant you intend to support. Verify sign-in, the redirect back to the app, and a connector or Dataverse call. Include any behavior your app changes by tenant or by preview versus standalone mode.
+
+      - question: How can testers install the app before a public store release?
+        answer: |
+          - **iOS:** Use [TestFlight](https://developer.apple.com/testflight/) to invite testers, or use an [ad hoc provisioning profile](../../maker/common/wrap/code-sign-ios.md) that includes the test devices. Sign the package for the distribution method you choose.
+          - **Android:** Upload a signed Android App Bundle (AAB) to a [Google Play internal or closed testing track](https://support.google.com/googleplay/android-developer/answer/9845334). For direct installation on an authorized test device, use a signed APK if organizational policy permits it. An AAB isn't directly installable.
+
+      - question: Do users receive my code changes when I publish to Power Platform?
+        answer: |
+          Not automatically in an installed React Native app. To deliver changed JavaScript or bundled assets, publish the new app content, wrap and sign a new package, and distribute the update through your approved channel. Native code, permissions, and signing or app configuration changes also require a compatible new package. Changing a record that the app reads from Dataverse isn't a change to the installed code.
+
+          Hot reload during QR preview isn't an over-the-air update mechanism for distributed apps. The automatic content updates described for [wrapped canvas apps](../../maker/common/wrap/faq.yml) don't apply to these React Native packages.
+
+  - name: Device capabilities
+    questions:
+      - question: Can I pair a Bluetooth printer, read NFC tags, or add a custom native library?
+        answer: |
+          System printing and direct hardware access are different. If the app's runtime includes [Expo Print](https://docs.expo.dev/versions/latest/sdk/print/), it can use the platform print service with compatible printers. That doesn't provide general Bluetooth pairing, vendor-specific printer commands, or NFC reader support.
+
+          Check whether the required native module is compiled into both your preview client and your chosen Wrap base. Installing an npm package can't add a missing module to either binary. If a reader or printer requires a custom library that isn't included, you need to build, sign, and maintain your own native app and a matching development client outside managed Wrap. For local builds, use the [Android or iOS native toolchain](https://docs.expo.dev/guides/local-app-development/); local iOS builds require macOS and Xcode. The quickstart template's `build:ios` and `build:android` scripts invoke Wrap, not a local native compiler.
+
+      - question: Can the app detect a switch between Wi-Fi and cellular?
+        answer: |
+          When the native runtime includes [`@react-native-community/netinfo`](https://docs.expo.dev/versions/latest/sdk/netinfo/), use `NetInfo.fetch()` to read `state.type` (for example, `wifi` or `cellular`) and `NetInfo.addEventListener` to observe changes. Unsubscribe when the listener is no longer needed. Having a network connection doesn't guarantee that Dataverse or another service is reachable.
+
+      - question: Are device identifiers and background location available?
+        answer: |
+          Check the modules and permissions in the target binary. [`expo-device`](https://docs.expo.dev/versions/latest/sdk/device/) reports properties such as the model, not a universal hardware identifier. [`expo-application`](https://docs.expo.dev/versions/latest/sdk/application/) exposes platform-scoped identifiers. For example, on Android 8 and later the Android ID is scoped to the signing key, user, and device; the iOS vendor ID can change after all apps from that vendor are removed. Don't use either as a permanent user identity.
+
+          A foreground GPS reading doesn't verify background tracking. For a single reading, use `/add-native location`. For continuous tracking, use `/add-native geolocation` with a supported runtime, the required OS permissions, and informed user consent. Test on a physical device with the app backgrounded and the screen locked. Verify collection and any expected upload separately.
+
+      - question: Can I test Firebase or Power Automate push notifications in the shared preview app?
+        answer: |
+          The [Firebase Cloud Messaging walkthrough](quickstart-native-apps.md#step-11-add-push-notifications-by-using-firebase-cloud-messaging) uses an app-specific native build, Firebase configuration, and Apple Push Notification service (APNs) credentials for iOS. It isn't a supported test path in the shared Power Apps Mobile Preview app or in managed Wrap. Power Automate notification instructions for the Power Apps mobile player don't establish support for this standalone app. Check the [native preview limitations](overview.md#limitations) for current availability.
+
+  - name: Licenses and preview changes
+    questions:
+      - question: How do I identify third-party licenses and prepare a bill of materials?
+        answer: |
+          Start with the license and notices shipped with your template release. As the [template notice](https://github.com/microsoft/power-platform-skills/blob/main/plugins/mobile-apps/template/NOTICE.md) explains, dependencies have their own licenses. Review the licenses and attribution requirements of the exact Expo modules and other components you distribute.
+
+          For the npm portion of the review, run the following command in the app folder that contains `package-lock.json`. It writes a local SPDX software bill of materials (SBOM):
+
+          ```bash
+          npm sbom --package-lock-only --sbom-format=spdx > npm-sbom.spdx.json
+          ```
+
+          This [npm inventory](https://docs.npmjs.com/cli/v10/commands/npm-sbom/) doesn't establish distribution rights or cover every native binary. Include native SDKs, Gradle and CocoaPods dependencies, and applicable notice files in your organization's review of the signed package.
+
+      - question: What can change before general availability?
+        answer: |
+          This preview documentation doesn't announce a general availability date. Releases can change compatibility requirements or require app changes. Use [Check for updates](check-for-updates.md) to review a supported migration in a copy and retest your app; don't assume that every change can be applied automatically. Use [Microsoft's public roadmap](https://aka.ms/AIatWorkRoadmap) for published announcements rather than planning a rollout around an unannounced date or capability.

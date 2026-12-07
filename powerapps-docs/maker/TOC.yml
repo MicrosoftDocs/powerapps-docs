@@ -2063,6 +2063,8 @@
       href: ../mobile/native-apps/check-for-updates.md
     - name: Troubleshoot common issues in the native mobile app
       href: ../mobile/native-apps/troubleshoot-native-apps.md
+    - name: Frequently asked questions
+      href: ../mobile/native-apps/faq.yml
 - name: Dataverse
   items:
   - name: Dataverse

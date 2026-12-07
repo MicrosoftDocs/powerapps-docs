@@ -211,14 +211,18 @@ From the project folder, run the following command in your AI coding host:
 /deploy
 ```
 
-When prompted, review and confirm the target environment. The command builds and publishes your app to the Power Platform environment specified in `power.config.json`. Wait until the build and deployment complete successfully before you continue.
+Review and confirm the target environment from `power.config.json`. The Microsoft Entra **Application (client) ID** from step 6 is for sign-in. The **Power Apps app ID** identifies the published app in that environment. Don't use one in place of the other.
+
+1. Let `/deploy` check the intended Wrap base for each target platform. It needs the base version, native runtime version, and fingerprint from the deployment target. If they're unavailable, even when Wrap shows no projects yet, stop and ask your administrator or Power Apps support to verify the target. An empty project list doesn't supply those values. Don't guess them or bypass this check.
+2. Let `/deploy` build and stage the web and native outputs, then confirm the push to the intended environment. On a first push, Power Apps assigns the app ID and records it as `appId` in `power.config.json`. If no ID was recorded, resolve the push error before continuing.
+3. If the project had no app ID when the first build started, let `/deploy` **rebuild, restage, and push again**. The native bundles must contain the newly assigned ID. If the project already had its Power Apps app ID before building, this extra first-deployment cycle isn't needed.
 
 Publishing to Power Platform doesn't create or distribute an installable iOS or Android package. To create an installable package for iOS or Android, use Power Apps Wrap:
 
 1. Open [Power Apps](https://make.powerapps.com) and select the same environment used for deployment.
 2. Open **Wrap** and create or open a Wrap project for the deployed app.
 3. Configure the target platforms, bundle ID, app registration, branding, and signing settings. Use the app registration configured in step 6.
-4. Build and sign the package, and then test it on a physical device before distribution.
+4. Build and sign the package, and then [test it with a limited group](faq.yml) on physical devices before distribution.
 5. Distribute the signed package through your organization's approved channel.
 
 Learn more in [Customize and build your mobile app using the wrap wizard](../../maker/common/wrap/wrap-how-to.md).
@@ -230,7 +234,7 @@ To receive push notifications in your native app, use React Native Firebase for 
 > [!IMPORTANT]
 > The Power Apps Mobile Preview app doesn't currently support testing push notifications. You also can't build apps that use push notifications by using the Power Apps Wrap process in step 10. The template's `npm run build:android` and `npm run build:ios` commands use Wrap, so they aren't a supported build path for these apps.
 
-1. From the app directory, install these exact versions:
+1. For a self-built app using Expo SDK 55, install the following versions from the app directory. If your app uses another Expo SDK, check the compatible package versions for that SDK instead of copying these pins:
 
    ```bash
    npm install --save-exact @react-native-firebase/app@25.1.0 @react-native-firebase/messaging@25.1.0 expo-notifications@55.0.23 expo-build-properties@55.0.14

@@ -7,7 +7,8 @@ ms.reviewer: smurkute
 ms.service: powerapps
 ms.subservice: mobile
 ms.topic: overview
-ms.date: 09/07/2026
+ms.date: 12/07/2026
+ai-usage: ai-assisted
 ms.collection: get-started
 search.audienceType:
   - developer
@@ -50,7 +51,7 @@ After you approve the plan, the plugin generates the application project.
 Choose native mobile apps when:
 
 - Performance is critical. You need lower latency and near real-time processing.
-- You need deep hardware or OS integration, such as advanced camera controls, sensors, Bluetooth/NFC, complex background tasks, widgets, or tight OS-level integrations.
+- You need device capabilities such as a camera or location services. Check which native modules your preview client and selected Wrap base include; [custom hardware integrations](faq.yml) can require your own native build.
 - User experience and polish matter most. You want the app to feel like a native iOS or Android app and match platform conventions precisely.
 - You're targeting a single platform. If you need only iOS or only Android, there is no cross-platform code-sharing benefit to consider.
 - You're making a long-term investment in a single platform. Native apps aren't recommended for minimum viable product (MVP)-scoped projects.
@@ -94,7 +95,7 @@ Use the following commands to verify the installed versions:
 
 The following capabilities aren't currently supported:
 
-- Push notifications.
+- Push notifications in the shared Power Apps Mobile Preview app and managed Wrap builds. The [Firebase example for an app-specific native build](quickstart-native-apps.md#step-11-add-push-notifications-by-using-firebase-cloud-messaging) uses a separate build path.
 - AI-first controls created through agent integration with MCS.
 - Power Automate Flow integration.
 - Converting existing canvas apps to native apps.
@@ -102,5 +103,6 @@ The following capabilities aren't currently supported:
 
 ## Next steps
 
-[Quickstart](quickstart-native-apps.md)
+- [Build your first native mobile app](quickstart-native-apps.md).
+- [Frequently asked questions about native mobile apps](faq.yml).
 
