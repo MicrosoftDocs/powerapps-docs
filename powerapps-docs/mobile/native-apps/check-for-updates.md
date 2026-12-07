@@ -59,7 +59,7 @@ If the update changes the native runtime, use a compatible version of Power Apps
 
 Some older projects don't record their native runtime versions. If `/check-updates` can't identify a supported upgrade path for that reason, don't guess the missing versions. Instead, you can port the app into a **separate folder**. This is a one-time move, not an in-place upgrade or a fix for a failed dependency install.
 
-Use the [published Power Apps native template](https://github.com/microsoft/power-platform-skills/tree/main/plugins/mobile-apps#setup) for the new folder. Copying the template directory from the plugin's GitHub branch doesn't select the latest npm release.
+Create the new folder and install its locked dependencies as described in the [mobile-app plugin README](https://github.com/microsoft/power-platform-skills/blob/main/plugins/mobile-apps/README.md#setup). Use the published npm template, not the older template kept in the Skills GitHub repository for compatibility testing.
 
 Paste the following prompt into your coding agent. Replace only `<CURRENT_APP_PATH>`. For example, if the original folder is `field-inspector`, the agent creates `field-inspector-upgraded` beside it. Nothing in this workflow requires publishing the app.
 
@@ -71,9 +71,9 @@ fresh template. Treat the original project and its device data as read-only.
    that it exists. In the same parent folder, use the original folder name
    with "-upgraded" appended. Don't ask me for another path. If anything
    already exists at the destination, stop without overwriting it.
-   From the parent folder, run the following command, substituting the
-   derived absolute destination for DESTINATION:
-   npx @microsoft/power-apps-native-template@latest "DESTINATION"
+   From the parent folder, substitute the same derived absolute path for both
+   DESTINATION arguments. Stop if either command fails:
+   npx @microsoft/power-apps-native-template@latest "DESTINATION" && npm ci --prefix "DESTINATION"
    Don't use --force. Keep the template's hidden files. If it contains
    gitignore instead of .gitignore, rename it without replacing an existing
    .gitignore. Run every subsequent project command in the destination.
@@ -100,9 +100,9 @@ fresh template. Treat the original project and its device data as read-only.
    Leave the new template's protected version fields as generated. Don't copy
    missing values over them or infer versions for the original app.
 
-4. Validate the new project. Keep the new template's lockfile as the starting
-   point for the compatible app dependencies you merged. Install dependencies,
-   generate connector schemas locally, run type checks and relevant existing
+4. Validate the new project. If the merge changed dependencies, reconcile the
+   new folder's lockfile with those changes and run npm ci there again.
+   Generate connector schemas locally, run type checks and relevant existing
    tests, and build bundles for the target platforms. Start the new project
    and exercise the workflows available without changing cloud or device data.
    Proceed with this local work and necessary app-owned fixes without

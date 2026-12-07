@@ -18,21 +18,21 @@ search.audienceType:
 
 [!INCLUDE [cc-beta-prerelease-disclaimer](../../includes/cc-beta-prerelease-disclaimer.md)]
 
-This article walks you through going from an empty folder to a working app running on a physical device. You create a project from the native template, install the mobile-app plugin in your AI coding host, generate an app from a natural-language description, approve the planning gates, run the app on a device with hot reload, and deploy it to your Power Platform environment. Learn more about mobile-app plugin in [Power Apps Standalone App Template](https://github.com/microsoft/power-platform-skills/blob/main/plugins/mobile-apps/template/README.md).
+This article walks you through going from an empty folder to a working app running on a physical device. You create a project from the native template, install the mobile-app plugin in your AI coding host, generate an app from a natural-language description, approve the planning gates, run the app on a device with hot reload, and deploy it to your Power Platform environment. For template setup and version options, see the [mobile-app plugin README](https://github.com/microsoft/power-platform-skills/blob/main/plugins/mobile-apps/README.md#setup).
 
 ## Step 1: Create the project from the template
 
-Open Command Prompt and run these commands to create the project folder and install the dependencies:
+From the parent folder where you want to create your app, run this command in Bash, Command Prompt, or PowerShell 7 or later. Replace `field-inspector` in both places with your new folder name.
 
-```bash
-npx degit microsoft/power-platform-skills/plugins/mobile-apps/template#main field-inspector
-cd field-inspector
-npm install
+```sh
+npx @microsoft/power-apps-native-template@latest ./field-inspector && npm ci --prefix ./field-inspector
 ```
+
+The first command creates the app from the latest published npm template. The second installs the dependencies from that template's lockfile in the new folder. To use a specific release, replace `latest` with its exact published template package version. Don't scaffold from the template directory in the Skills GitHub repository: that copy is kept for compatibility testing. To [update an existing project](check-for-updates.md), don't run the starter over it.
 
 ## Step 2: Install the mobile-app plugin
 
-Install the plugin from the Power Platform Skills marketplace.
+Install the coding-agent plugin from the [Power Platform Skills marketplace on GitHub](https://github.com/microsoft/power-platform-skills). This is separate from creating the app folder.
 
  **GitHub Copilot CLI**:
 
@@ -57,8 +57,7 @@ Install the plugin from the Power Platform Skills marketplace.
 
 ## Step 3: Generate the app
 
-Open the template folder in Visual Studio Code and run the skill from Copilot Chat.
-From the template folder, in your host, run: 
+Open the new app folder in your coding agent. For example, open `field-inspector` in Visual Studio Code and enter the following in Copilot Chat:
 
 ```text
 /create-mobile-app "describe what you want"

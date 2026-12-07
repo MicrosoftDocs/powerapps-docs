@@ -83,7 +83,7 @@ sections:
     questions:
       - question: How do I identify third-party licenses and prepare a bill of materials?
         answer: |
-          Start with the license and notices shipped with your template release. As the [template notice](https://github.com/microsoft/power-platform-skills/blob/main/plugins/mobile-apps/template/NOTICE.md) explains, dependencies have their own licenses. Review the licenses and attribution requirements of the exact Expo modules and other components you distribute.
+          Start with the license and notices shipped with your [published template](https://www.npmjs.com/package/@microsoft/power-apps-native-template) release. Dependencies have their own licenses. Review the licenses and attribution requirements of the exact Expo modules and other components you distribute.
 
           For the npm portion of the review, run the following command in the app folder that contains `package-lock.json`. It writes a local SPDX software bill of materials (SBOM):
 
