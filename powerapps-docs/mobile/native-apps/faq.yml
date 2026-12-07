@@ -20,7 +20,7 @@ sections:
     questions:
       - question: Why is a custom connector result typed as void when the API returns data?
         answer: |
-          The generated TypeScript service uses the response schema for that operation. For a typed result, describe the successful response body in the custom connector definition, test the operation, and refresh the app's registered data source. Updating only the mobile runtime connector map doesn't regenerate the service's return type. See [Define the response type for a custom connector operation](../../developer/code-apps/how-to/connect-to-data.md#define-the-response-type-for-a-custom-connector-operation) for an example.
+          The generated type comes from the operation's response schema, not from a live response. If the API returns data, [describe the response body in the connector definition](/connectors/custom-connectors/define-blank#step-3-create-the-connector-definition), then [refresh the app's registered data source](../../developer/code-apps/reference/cli.md#pa-app-refresh-data-source) to regenerate the type.
 
       - question: How do I get an app ID before creating a Wrap project?
         answer: |

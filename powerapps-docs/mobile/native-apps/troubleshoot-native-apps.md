@@ -85,6 +85,5 @@ The agent fixes one issue at a time, type-checks the change, and checks fresh ou
 If [`/check-updates`](check-for-updates.md) stops, use the reason in the agent's summary to decide what to do next:
 
 - **No supported upgrade is available.** Keep the existing app. An npm package can be available before there's a matching template or a supported upgrade from your version. Don't force-install the newest Expo or React Native packages or change the project's recorded template version by hand.
-- **A legacy app has no recorded native runtime version.** If the agent can't identify a supported migration, [move the app to a new template folder](check-for-updates.md#move-a-legacy-app-to-a-new-template-folder) without changing the original.
 - **Your changes conflict with the proposed update.** Review the affected files and the proposed fix in the test copy. Run the checks again before approving the changes for your original app.
 - **A previous update was interrupted.** Keep the backup and recovery files. Follow the recovery instructions for that project before starting another update.

@@ -22,13 +22,21 @@ Create a native app, try it on your phone, and publish it when you're ready. For
 
 ## Step 1: Create the project from the template
 
-From the parent folder where you want to create your app, run this command in Bash, Command Prompt, or PowerShell 7 or later. Replace `field-inspector` in both places with your new folder name.
+Run these steps from the same parent folder in Bash, Command Prompt, or PowerShell. Use your new app folder name in both commands.
 
-```sh
-npx @microsoft/power-apps-native-template@latest ./field-inspector && npm ci --prefix ./field-inspector
-```
+1. Create the app from the published template:
 
-The first command creates the app from the latest published npm template. The second installs the dependencies from that template's lockfile in the new folder. To use a specific release, replace `latest` with its exact published template package version. Don't scaffold from the template directory in the Skills GitHub repository: that copy is kept for compatibility testing. To [update an existing project](check-for-updates.md), don't run the starter over it.
+   ```console
+   npx "@microsoft/power-apps-native-template@latest" "./field-inspector"
+   ```
+
+2. After the first command succeeds, install the dependencies from the new app's lockfile:
+
+   ```console
+   npm ci --prefix "./field-inspector"
+   ```
+
+To use a specific release, replace `latest` with its exact published template package version. Don't use the template directory in the Skills GitHub repository; it's kept for compatibility testing. For an existing app, [check for updates](check-for-updates.md) instead.
 
 ## Step 2: Install the mobile-app plugin
 
