@@ -1,7 +1,7 @@
 ---
 title: "What is Dataverse intelligence?" 
 description: Learn how to use Microsoft Dataverse intelligence to bring business data understanding to AI agents and Copilot.
-ms.date: 10/16/2026
+ms.date: 12/07/2026
 ms.reviewer: matp
 ms.topic: how-to
 author: prithvi-khosla
@@ -19,9 +19,9 @@ ms.collection:
 # What is Dataverse intelligence? (preview)
 
 > [!IMPORTANT]
-> *Dataverse intelligence* is now part of Business Applications in Work IQ. We recommend that you start using Work IQ instead of Dataverse intelligence because Dataverse intelligence as a separate service will no longer be available soon. For more information about Business Applications in Work IQ, see [Business Applications in Work IQ](business-applications-work-iq.md).
+> The setting formerly known as *Dataverse intelligence (preview)* is now the Work IQ setting. Enable **Turn on Business Applications in Work IQ** in the Power Platform admin center to keep using your Microsoft Dataverse data with Copilot and agents, along with the added capabilities in Business Applications in Work IQ. For more information about Business Applications in Work IQ, see [Business Applications in Work IQ](business-applications-work-iq.md).
 
-Microsoft Dataverse intelligence brings business data understanding to AI agents and Microsoft Copilot. Work IQ helps agents understand work artifacts like files, meetings, and messages. Dataverse intelligence builds on this foundation by enabling agents to understand and act on your business data.
+Dataverse intelligence brings business data understanding to AI agents and Microsoft Copilot. Work IQ helps agents understand work artifacts like files, meetings, and messages. Dataverse intelligence builds on this foundation by enabling agents to understand and act on your business data.
 
 With Dataverse intelligence, you can define reusable business context that agents use to understand what your data means, follow your organization's processes when taking actions, and read and update Dataverse records reliably. This business context is shared across agents, so you define it once and use it everywhere.
 

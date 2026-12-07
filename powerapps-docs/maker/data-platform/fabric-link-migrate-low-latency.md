@@ -7,19 +7,34 @@ ms.reviewer: matp
 ms.service: powerapps
 ms.subservice: dataverse-maker
 ms.topic: how-to
-ms.date: 11/23/2026
+ms.date: 12/07/2026
 ms.custom: template-how-to
 ai-usage: ai-generated
 ---
 # Migrate an existing Fabric link to low-latency sync
 
-If you already use Link to Microsoft Fabric with Microsoft Dataverse, use **Migrate now** to move your existing link to [low-latency sync](fabric-link-to-data-platform.md#low-latency-sync). Low-latency sync provides faster initial and incremental sync.
+[!INCLUDE [cc-beta-prerelease-disclaimer](../../includes/cc-beta-prerelease-disclaimer.md)]
+
+If you already use Link to Microsoft Fabric with Microsoft Dataverse, you can unlink and relink or use **Migrate now** to move to [low-latency sync](fabric-link-to-data-platform.md#low-latency-sync). Low-latency sync provides faster initial and incremental sync.
 
 This article applies to existing Fabric links. To create a new link, see [Link to Microsoft Fabric](fabric-link-to-data-platform.md).
 
+> [!IMPORTANT]
+>
+> - **Migrate now**, which automates migration of an existing Fabric link to low-latency sync, is currently in preview and is being rolled out to selected organizations. Rollout to all customers and regions is planned to finish by the end of January 2027.
+> - Preview features aren’t meant for production use and might have restricted functionality. These features are subject to [supplemental terms of use](https://go.microsoft.com/fwlink/?linkid=2189520), and are available before an official release so that customers can get early access and provide feedback.
+
+
+## Choose a migration option
+
+Both options require downtime and the same [prerequisites](#prerequisites). Choose based on how soon you need low-latency sync and the dependencies on your existing lakehouse:
+
+- Unlink and relink for earlier access. If you need low-latency sync before **Migrate now** is available, unlink your existing Fabric link and [create a new link](fabric-link-to-data-platform.md#create-a-link-to-fabric). Relinking triggers a full initial sync, but low-latency sync makes initial sync faster than the previous engine. Unlinking removes the existing lakehouse and its shortcuts, so plan to update dependent reports, queries, pipelines, and semantic models. Before you unlink, review the [low-latency sync considerations](fabric-link-to-data-platform.md#low-latency-sync), including the impact on retained data if you use long-term retention.
+- Use **Migrate now** for extensive lakehouse dependencies. If many reports, queries, pipelines, or semantic models depend on your existing lakehouse, prefer **Migrate now** to automate migration of your existing link rather than unlinking and re-creating it. This option still requires downtime, the same prerequisites, and validation of your dependencies afterward.
+
 ## How migration works
 
-Migration switches your Fabric shortcuts to data that's already being synchronized through low-latency sync. It doesn't restart synchronization or trigger another initial sync.
+**Migrate now** switches your Fabric shortcuts to data that's already being synchronized through low-latency sync. Unlike unlinking and relinking, it doesn't restart synchronization or trigger another initial sync.
 
 1. Your data is already syncing through low-latency sync in the background before **Migrate now** appears. The service verifies that this sync is working before making migration available.
 2. After you select **Migrate now** and confirm migration, the service deletes the shortcuts associated with your existing Fabric link.
@@ -33,7 +48,7 @@ Migration switches your Fabric shortcuts to data that's already being synchroniz
 
 ## Prerequisites
 
-Before you migrate, complete these checks:
+Complete the same checks whether you unlink and relink or use **Migrate now**:
 
 - **Working link and connection.** Confirm that your existing Fabric link works and that you can use its connection for the correct Dataverse environment. Resolve existing sync or access issues first; migration doesn't fix them. If the connection is invalid or unavailable, [update the connection](fabric-link-to-data-platform.md#update-the-connection-used-by-an-existing-fabric-link) before you start.
 - **Required permissions.** Use an account with the same permissions required to create a Fabric link: the System Administrator security role in Dataverse, administrator access to the Fabric workspace, and Capacity Contributor or capacity administrator access to its capacity. Confirm that you can access the connection and lakehouse. For the full requirements, see [Prerequisites for Link to Fabric](fabric-link-to-data-platform.md#prerequisites).
@@ -45,12 +60,12 @@ Before you migrate, complete these checks:
 
 ## Plan for the migration
 
-Migration replaces your existing Fabric shortcuts with shortcuts that use low-latency sync. Schedule migration during a maintenance window: the linked Fabric workspace is unavailable while migration is in progress, and the duration depends on your data volume. Don't use the workspace until migration completes. Validate your reports, queries, pipelines, and semantic models afterward.
+Both migration options require downtime. **Migrate now** replaces your existing Fabric shortcuts with shortcuts that use low-latency sync. Unlinking and relinking re-creates the lakehouse and triggers a full initial sync. Schedule either option during a maintenance window: the linked Fabric workspace is unavailable while migration is in progress, and the duration depends on your data volume. Don't use the workspace until migration completes. Validate your reports, queries, pipelines, and semantic models afterward.
 
 Review the [differences between low-latency sync and earlier Fabric links](fabric-link-faq.yml#differences-between-low-latency-sync-and-earlier-fabric-links) before you begin. These differences include changes to choice metadata, Delta Lake compatibility, and empty-string handling. Also check any downstream readers that depend on the earlier INT96 timestamp format: low-latency sync uses INT64 timestamps.
 
 > [!IMPORTANT]
-> Don't unlink and relink to start or recover a migration. Unlinking removes the Fabric lakehouse and its shortcuts. Use the migration action when it's available, or contact [Microsoft customer support](/power-platform/admin/get-help-support) if you can't proceed.
+> Unlinking removes the Fabric lakehouse and its shortcuts. Before you choose this option for earlier access, identify the dependent items that you need to update after relinking. Don't unlink and relink to recover a failed or active **Migrate now** operation. Use the [migration troubleshooting guidance](#common-errors-and-resolutions), or contact [Microsoft customer support](/power-platform/admin/get-help-support) if you can't proceed.
 
 > [!NOTE]
 > **Unlink** and **Refresh Fabric tables** aren't allowed while migration is in progress. Wait until the migration attempt is no longer running before you use either action.
@@ -81,7 +96,7 @@ Start migration when **Migrate now** is available for your link. If the link alr
 
    :::image type="content" source="media/Fabric/migrate4.png" alt-text="Screenshot of the Link to Fabric details page with a notification that migration to low-latency sync completed successfully." lightbox="media/Fabric/migrate4.png":::
 
-If the migration action is missing, disabled, or reports that the link isn't ready, confirm that your existing Fabric link works and resolve any existing issues first. Migration doesn't fix existing sync or access issues. Then refresh the page. If the action remains unavailable and the link isn't already using low-latency sync, contact Microsoft customer support.
+During preview, **Migrate now** might not be available for your organization yet. If you need low-latency sync earlier, [unlink and relink](#choose-a-migration-option). If the action is available but disabled or reports that the link isn't ready, confirm that your existing Fabric link works and resolve any existing issues first. Migration doesn't fix existing sync or access issues. Then refresh the page. If the link still isn't ready and isn't already using low-latency sync, contact Microsoft customer support.
 
 ## Verify the migration
 
@@ -103,7 +118,7 @@ Use the current status and error message to choose your next action. If migratio
 
 | Error or symptom | Resolution |
 |---|---|
-| **Migrate now** is missing, disabled, or reports that the link isn't ready. | Ensure that your existing Fabric link works. Resolve existing sync, connection, or access issues first; don't assume that migration fixes them. Then refresh the page and check whether the link already shows **Low-latency mode**. If it doesn't and migration remains unavailable, contact Microsoft customer support. Don't unlink and relink to make the action appear. |
+| **Migrate now** is missing, disabled, or reports that the link isn't ready. | The action is rolling out during preview, so it might not be available for your organization yet. For earlier access to low-latency sync, [unlink and relink](#choose-a-migration-option). If the action is available but disabled or the link isn't ready, resolve existing sync, connection, or access issues first. Then refresh the page and check whether the link already shows **Low-latency mode**. If it doesn't and the link still isn't ready, contact Microsoft customer support. |
 | You selected **Migrate now**, but progress stops or the request times out. | Refresh the page to check the current status. Wait while migration is progressing. Retry only when the migration action is offered. A timeout doesn't necessarily mean that migration stopped. Contact support if progress doesn't resume. |
 | The request reports **Already migrating**, including an HTTP 409 response that indicates an active migration. | Refresh the page and wait for the active migration to finish. Avoid parallel requests from multiple tabs. If the status remains stuck, contact support rather than repeatedly retrying. An HTTP 409 can also indicate a shortcut conflict; check the error details before choosing a recovery action. |
 | The error says that the existing shortcuts couldn't be deleted. | Wait briefly, and then retry **Migrate shortcuts** when it's offered. Don't use **Refresh Fabric tables** for this failure. If old shortcuts remain, follow [Resolve conflicts caused by old shortcuts](#resolve-conflicts-caused-by-old-shortcuts) before contacting support. |

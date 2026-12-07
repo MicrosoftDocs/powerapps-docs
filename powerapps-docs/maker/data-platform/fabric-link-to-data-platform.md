@@ -8,7 +8,7 @@ contributors: saviegas
 ms.service: powerapps
 ms.subservice: dataverse-maker
 ms.topic: how-to
-ms.date: 11/23/2026
+ms.date: 12/07/2026
 ms.custom: template-how-to
 ai-usage: ai-assisted
 ---
@@ -162,10 +162,10 @@ To confirm a profile is running on low-latency sync, select **Link data** from t
 
 :::image type="content" source="media/fabric/low-latency-sync-page.png" alt-text="Link data page showing the Low-latency mode flag on a Fabric link." lightbox="media/Fabric/low-latency-sync-page.png":::
 
-Existing Fabric link profiles continue to use the previous sync engine until you migrate them. When **Migrate now** is available for your link, follow [Migrate an existing Fabric link to low-latency sync](fabric-link-migrate-low-latency.md).
+Existing Fabric link profiles continue to use the previous sync engine until you migrate them. If you need low-latency sync before **Migrate now** is available, unlink and relink. Low-latency sync provides faster initial sync than the previous engine. If your lakehouse has extensive dependencies, prefer **Migrate now**, which automates migration of your existing link and is currently rolling out in preview. For migration options and rollout availability, see [Migrate an existing Fabric link to low-latency sync](fabric-link-migrate-low-latency.md).
 
 > [!NOTE]
-> Don't unlink and relink to start or recover a migration. Unlinking removes the Fabric lakehouse and its shortcuts, and relinking triggers a full initial sync. If the migration action is unavailable or migration fails, use the [migration troubleshooting guidance](fabric-link-migrate-low-latency.md#common-errors-and-resolutions).
+> Both options require downtime and the same prerequisites. Unlinking removes the Fabric lakehouse and its shortcuts, and relinking triggers a full initial sync. Plan to update dependencies if you choose to unlink and relink. Don't use unlinking and relinking to recover a failed or active **Migrate now** operation; use the [migration troubleshooting guidance](fabric-link-migrate-low-latency.md#common-errors-and-resolutions).
 
 > [!IMPORTANT]
 >
