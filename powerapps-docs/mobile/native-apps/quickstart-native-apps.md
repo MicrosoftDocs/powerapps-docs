@@ -18,7 +18,7 @@ search.audienceType:
 
 [!INCLUDE [cc-beta-prerelease-disclaimer](../../includes/cc-beta-prerelease-disclaimer.md)]
 
-This article walks you through going from an empty folder to a working app running on a physical device. You create a project from the native template, install the mobile-app plugin in your AI coding host, generate an app from a natural-language description, approve the planning gates, run the app on a device with hot reload, and deploy it to your Power Platform environment. For template setup and version options, see the [mobile-app plugin README](https://github.com/microsoft/power-platform-skills/blob/main/plugins/mobile-apps/README.md#setup).
+Create a native app, try it on your phone, and publish it when you're ready. For template setup and version options, see the [mobile-app plugin README](https://github.com/microsoft/power-platform-skills/blob/main/plugins/mobile-apps/README.md#setup).
 
 ## Step 1: Create the project from the template
 
@@ -32,7 +32,7 @@ The first command creates the app from the latest published npm template. The se
 
 ## Step 2: Install the mobile-app plugin
 
-Install the coding-agent plugin from the [Power Platform Skills marketplace on GitHub](https://github.com/microsoft/power-platform-skills). This is separate from creating the app folder.
+Install the coding-agent plugin from the [Power Platform Skills marketplace on GitHub](https://github.com/microsoft/power-platform-skills). You can [review your telemetry settings](faq.yml#how-do-i-control-plugin-telemetry-and-monitor-my-own-app-) before creating the app.
 
  **GitHub Copilot CLI**:
 
@@ -60,38 +60,30 @@ Install the coding-agent plugin from the [Power Platform Skills marketplace on G
 Open the new app folder in your coding agent. For example, open `field-inspector` in Visual Studio Code and enter the following in Copilot Chat:
 
 ```text
-/create-mobile-app "describe what you want"
+/create-mobile-app "Build a field app for technicians to view and update work orders."
 ```
-Examples of sample prompts:
 
-- Create an app for a retail store to help the sales manager track orders and manage inventory. Staff scan products by using the native barcode scanner to check stock or log orders. 
+Choose how to start:
 
-- Create an app for a beverage distributor to help delivery drivers track deliveries and manage stock at retail locations. Enable continuous location tracking so the manager can see each driver's live route and stop history on a map. 
- 
+- **Screens first** (recommended): Try the screens with sample data. After you approve them, the agent connects the real data.
+- **Data model first**: Review the data sources and structure first, then build screens against them. Apps that use only connectors, such as SharePoint or SQL, always use this order.
+
+For apps that support either order, add `--screens-first` or `--data-model-first` to skip this choice.
+
 ## Step 4: Sign in and select an environment
 
-Sign in with an account that has access to the target Power Platform environment.
+When prompted, sign in and confirm the Power Platform environment. Use a development environment for your first app.
 
 > [!NOTE]
 > Power Apps CLI and Azure CLI use separate authentication caches. Signing in to one doesn't change the other.
 
 ## Step 5: Review and approve the planning gates
 
-The plugin generates `native-app-plan.md` and pauses at each planning gate. Review and approve the plan before continuing.
-
-The approved plan is reused for future `/edit-app` operations.
-
-1. **Data model**: Review the tables, columns, relationships, and alternate keys that the app uses. The generated plan includes an entity relationship (ER) diagram.
-
-2. **Native capabilities**: Review the approved native capabilities, such as camera, scanner, or GPS.
-
-3. **Connectors**: Review the first-party and custom connectors that are included in the solution.
-
-4. **Screens**: Review the screen specifications and navigation flow. Before code is generated, the plugin creates a visual preview in `_plan_preview.html`.
+Review the proposed screens, tables and relationships, connectors, and device features as the agent presents them. Ask for changes or approve the plan. The agent saves the approved plan in `native-app-plan.md` for later edits.
 
 ## Step 6: Configure app registration
 
-Your app needs a Microsoft Entra app registration. The registration gives the app the permissions it needs to run, including in the Power Apps Developer app, so you need one whether or not you plan to wrap the app. Choose one option:
+Your app needs a Microsoft Entra app registration for sign-in, even if you only use Power Apps Mobile Preview. Choose one option:
 
 - **Create a registration (recommended)**. The plugin opens the app registration page in Power Apps: `make.powerapps.com/environments/<env-id>/wraps#create-app-registration`. The address contains `wraps`, but the registration isn't tied to Wrap. Copy the **Application (client) ID** and paste it into the plugin prompt.
 
@@ -105,56 +97,18 @@ Your app needs a Microsoft Entra app registration. The registration gives the ap
 
 ## Step 7: Wait for scaffolding to complete
 
-After you approve the planning gates, the plugin generates the design system and scaffolds the app.
-
-The process includes the following stages:
-
-1. **Design system**
-   generates assets under the `brand/` folder, including:
-   - `design-system.md` for specs
-   - `tokens.ts` for tokens
-   - `design-system.html` for gallery
-
-1. **Initialization**
-   runs:
-   ```bash
-   npx power-apps init
-   ```
-
-1. **Schemas and Dataverse**
-   - Generates schemas.
-   - Creates or reuses tables.
-   - Regenerates services in `src/generated/services/`.
-
-1. **Connectors**
-   adds and configures connectors.
-
-1. **Native wrappers**
-   generates approved native capability wrappers in `src/native/`.
-
-1. **Screens**
-   generates screens from the approved screen specifications.
-
-1. **Verification**
-   runs TypeScript compilation and validation checks.
-
-1. **Preview**
-   generates a static `preview.html` file.
-
-The time required depends on the complexity of the app. Apps that include Dataverse provisioning, offline profiles, or multiple connectors can take longer to build because other platform activities can affect Dataverse metadata operations.
+The agent initializes the app with the Power Apps CLI installed in your project (`pa`, or `power-apps` in older projects). You don't need to initialize it again. The agent builds the approved screens and data connections, runs its checks, and starts or reuses the development server (Metro).
 
 ## Step 8: Run the app on a device
 
-1. Connect your computer and device to the same network. Open Command Prompt in the project folder and run the following command to start the development server:
+1. Connect your computer and device to the same network. If Metro is already running, use its current QR code. Otherwise, start it once from the app folder:
 
     ```bash
     npm run dev
     ```
 
-2. Wait for the development server to print a QR code.
-3. Open the **Power Apps Developer** app on your device.
-4. Scan the development server QR code to load the bundle.
-5. Sign in with an account that has access to the selected environment.
+2. Open **Power Apps Mobile Preview** on your device and scan the QR code.
+3. Sign in with an account that has access to the selected environment.
 
 The app loads on the device and supports hot reload. Changes made to files in the `app/` directory appear without a full rebuild. Keep the development server running while you test.
 
@@ -172,7 +126,7 @@ If the app doesn't load after you scan the QR code, network restrictions might b
    npm run dev -- --tunnel
    ```
 
-3. After the tunnel connects, scan the new QR code by using the **Power Apps Developer** app. Don't reuse the previous QR code.
+3. After the tunnel connects, scan the new QR code in **Power Apps Mobile Preview**. Don't reuse the previous QR code.
 
 To use a specific Microsoft Entra tenant, run:
 
@@ -190,17 +144,12 @@ The tunnel is authenticated and deleted when the development server exits. Don't
 
 ## Step 9: Update the app
 
-Use the following commands in your coding agent to refine the app or check its dependencies.
+Choose the task you want to do next:
 
-| Command | Description |
-|----------|----------|
-| `/edit-app "..."` | Updates the plan, applies changes, rebuilds affected screens, and refreshes `preview.html`. |
-| `/check-updates` | [Check for compatible template and dependency updates](check-for-updates.md) and review a native upgrade in a test copy before applying it. |
-| `/add-dataverse` | Extends the schema and regenerates typed services. |
-| `/add-native camera` | Adds a typed wrapper for a supported native capability. |
-| `/add-connector` | Adds a Power Platform connector by using `npx power-apps add-data-source`. |
-| `/preview-screens` | Regenerates the static HTML preview without dev server. |
-| `/debug-app "<symptom>"` | [Diagnose startup failures or trace a problem in a running native app](troubleshoot-native-apps.md#debug-a-native-mobile-app). Add `--no-fix` to inspect without editing the app. |
+- [Change a screen, add a feature, or connect real data](edit-native-app.md).
+- [Set up and test offline access](offline-dataverse.md).
+- [Check for template and dependency updates](check-for-updates.md).
+- [Diagnose a problem without changing the app](troubleshoot-native-apps.md#debug-a-native-mobile-app) with `/debug-app --no-fix`.
 
 ## Step 10: Deploy your app
 
@@ -212,14 +161,14 @@ From the project folder, run the following command in your AI coding host:
 
 Review and confirm the target environment from `power.config.json`. The Microsoft Entra **Application (client) ID** from step 6 is for sign-in. The **Power Apps app ID** identifies the published app in that environment. Don't use one in place of the other.
 
-1. Let `/deploy` check the intended Wrap base for each target platform. It needs the base version, native runtime version, and fingerprint from the deployment target. If they're unavailable, even when Wrap shows no projects yet, stop and ask your administrator or Power Apps support to verify the target. An empty project list doesn't supply those values. Don't guess them or bypass this check.
+1. Let `/deploy` verify the target base version, native runtime version, and fingerprint for each platform. If Wrap doesn't show these values, stop and ask your Wrap administrator. For Power Apps support, include the platform, template and host versions, failed step, and Support ID if available. Don't guess the values.
 2. Let `/deploy` build and stage the web and native outputs, then confirm the push to the intended environment. On a first push, Power Apps assigns the app ID and records it as `appId` in `power.config.json`. If no ID was recorded, resolve the push error before continuing.
 3. If the project had no app ID when the first build started, let `/deploy` **rebuild, restage, and push again**. The native bundles must contain the newly assigned ID. If the project already had its Power Apps app ID before building, this extra first-deployment cycle isn't needed.
 
 Publishing to Power Platform doesn't create or distribute an installable iOS or Android package. To create an installable package for iOS or Android, use Power Apps Wrap:
 
-1. Open [Power Apps](https://make.powerapps.com) and select the same environment used for deployment.
-2. Open **Wrap** and create or open a Wrap project for the deployed app.
+1. Open **Wrap** in the same environment in [Power Apps](https://make.powerapps.com), or use `/open-wrap-url --app-id <app-id> --env-id <environment-id>` in chat. The command only opens the page.
+2. Create or open a Wrap project for the published app.
 3. Configure the target platforms, bundle ID, app registration, branding, and signing settings. Use the app registration configured in step 6.
 4. Build and sign the package, and then [test it with a limited group](faq.yml) on physical devices before distribution.
 5. Distribute the signed package through your organization's approved channel.

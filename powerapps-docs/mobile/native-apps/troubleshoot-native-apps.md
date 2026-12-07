@@ -50,14 +50,14 @@ Open the app in a native development client on an iOS or Android device or simul
 | Dataverse, connector, or sign-in failures | Inspect app configuration and generated services. When needed, check Dataverse metadata or identity without changing it. For missing tables, connections, or app registrations, the agent points you to `/add-dataverse`, `/list-connections`, `/add-connector`, or `/set-app-registration-native`. It doesn't edit generated services, write to Dataverse, or change registrations. |
 | Native features | Trace PDF viewing or report generation, pen or signature capture, and location tracking or uploads. For example, the agent distinguishes missing location permissions from a missing native module. It can fix app-side handling or recommend `/add-native` for setup, but it doesn't rebuild the native app, edit native build configuration, or patch installed packages. |
 
-The agent fixes one issue at a time, type-checks the change, and checks fresh output after the app reloads. Repeat the original action on the device to verify a visible symptom. If the same error persists after two fix attempts, the agent stops trying that fix and reports the next step. For a confirmed defect in a Microsoft native package, use `/report-issue` with the sanitized reproduction details rather than editing the package or generated source.
+The agent fixes one issue at a time, type-checks the change, and checks fresh output after the app reloads. Repeat the original action on the device to verify the fix. If the same error persists after two attempts, the agent reports the next step.
 
 ### Control a debug session
 
 - **Find or select a session.** `/debug-app status` lists project sessions, recorded fixes, and unresolved issues without starting monitoring. Use `--working-dir <path>` to select a project, `--port 8082` to select a Metro server, or `--platform ios` or `--platform android` to filter by platform. If multiple live sessions match, the monitor asks you to choose one.
 - **Limit monitoring.** For example, `/debug-app --no-fix --cycles 5 --timeout 10m` watches for five consecutive clean intervals or up to ten minutes. You can choose 1 to 50 clean intervals and a timeout from 30 seconds to 1 hour. The defaults are three intervals and five minutes. Monitoring runs in the foreground; starting `npm run dev` alone doesn't start the debugger.
 - **Stop or get help.** `/debug-app stop` ends monitoring without stopping Metro. `/debug-app help` lists the supported forms and options. `/debug-app version` shows the installed mobile-app plugin version, not the app's native runtime version.
-- **Review or share findings.** The agent keeps sanitized fix and unresolved-issue summaries in `.powernative/debug-app/`. Share a minimal reproduction, the platform, and the relevant error, not raw logs, credentials, or customer records.
+- **Report a plugin or package problem.** Review the sanitized findings in `.powernative/debug-app/`. `/report-issue` drafts a report for you to review and submit. Include the failed step and Support ID if available, not raw logs, credentials, or customer records.
 
 ## Installation
 | Problem | Resolution |
@@ -69,7 +69,7 @@ The agent fixes one issue at a time, type-checks the change, and checks fresh ou
 ## Connection
 | Problem | Resolution |
 |----------|----------|
-|Offline data is missing| Check the following items in order: <br> - `IsAvailableOffline` and `ChangeTrackingEnabled` are set (run `/enable-tables-offline`). <br> - The profile is published. <br> - The user is assigned. <br> - The table is in scope. <br> - The column is included in `selectedColumns`. <br> - The relationship is traversed. <br> - The initial sync completed. <br> - Schema changes are reconciled after `/add-dataverse`.
+|Offline data is missing| Use `/setup-offline-profile` to review table settings, rows, columns, and relationships. Check that the profile is published, the user is assigned, and the first sync finished. [Test offline access on a device](offline-dataverse.md#test-on-a-device). |
 |Invalid server URL when scanning|- Scan the dev server QR code from your terminal to load the bundle. <br> - Sign in. <br> - Navigate inside the loaded app to your scanner screen and scan the business code there. <br> - Make sure the phone and the authoring device are on the same network.
 |Sign-in fails or uses the wrong account|- Retry the connection and choose the correct organizational account. <br> - If your host offers connection options, select browser sign-in or provide the account email as a login hint.
 
@@ -78,7 +78,7 @@ The agent fixes one issue at a time, type-checks the change, and checks fresh ou
 |----------|----------|
 |The agent doesn't recognize a command|Some hosts namespace plugin commands. Try `/mobile-app:create-mobile-app` instead of `/create-mobile-app`. Run `/help` to see the command list that your installed version actually exposes.|
 |Controls, connectors, or data sources are missing|- Confirm that the plugin is connected to the intended app and environment. <br> - Add the required connectors and data sources, then ask your agent to list them again. <br> - Check whether organizational data policies restrict what's available.|
-|Generation stopped partway through|Re-run the same command from the same folder. The agent reads `memory-bank.md` and resumes from where it stopped rather than starting over.|
+|Generation stopped partway through|Open the same app folder and ask the agent to continue the interrupted creation. It checks the saved plan and existing files before resuming. Don't scaffold the app again.|
 
 ## Project updates
 

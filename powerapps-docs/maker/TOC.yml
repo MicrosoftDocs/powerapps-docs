@@ -2059,6 +2059,10 @@
       href: ../mobile/native-apps/overview.md
     - name: "Quickstart: Build your first native mobile app"
       href: ../mobile/native-apps/quickstart-native-apps.md
+    - name: Change an existing native mobile app
+      href: ../mobile/native-apps/edit-native-app.md
+    - name: Set up and test offline Dataverse data
+      href: ../mobile/native-apps/offline-dataverse.md
     - name: Check for updates in an existing native mobile app
       href: ../mobile/native-apps/check-for-updates.md
     - name: Troubleshoot common issues in the native mobile app

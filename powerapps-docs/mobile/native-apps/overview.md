@@ -26,15 +26,7 @@ Native mobile apps are standalone iOS and Android applications built with the he
 > - This is a preview feature.
 > - Preview features aren't meant for production use and might have restricted functionality. These features are subject to [supplemental terms of use](https://go.microsoft.com/fwlink/?linkid=2216214), and are available before an official release so that customers can get early access and provide feedback.
 
-The planning experience lets you review key aspects of your app, including:
-
-- Data model
-- Native capabilities
-- Connectors
-- Design
-- Screens
-
-After you approve the plan, the plugin generates the application project.
+You can review screens with sample data first or start with the data model. The agent asks you to review the design, device features, and data connections before applying the proposed changes.
 
 ## Key characteristics
 | Characteristics | Description |
@@ -43,7 +35,7 @@ After you approve the plan, the plugin generates the application project.
 | Technology stack | React Native, Expo, and TypeScript. |
 | Identity | Microsoft Entra app registration. |
 | Data | Dataverse tables and Power Platform connectors. |
-| Offline | Dataverse mobile offline profiles for field workflows with limited connectivity. |
+| Offline | [Choose which Dataverse records are available offline](offline-dataverse.md) and test them on a device. |
 | Distribution | App Store, Google Play, and Mobile Device Management (MDM). |
 
 ## Benefits
@@ -87,7 +79,7 @@ Use the following commands to verify the installed versions:
 
 ### Mobile device 
 
-- Supported iOS or Android device with the Power Apps Developer app installed. You need to install the app for [iOS](https://apps.apple.com/in/app/power-apps-mobile-preview/id6753083462) or [Android](https://play.google.com/store/apps/details?id=com.microsoft.PreviewApp) from respective marketplace.
+- Power Apps Mobile Preview installed on a supported [iOS](https://apps.apple.com/in/app/power-apps-mobile-preview/id6753083462) or [Android](https://play.google.com/store/apps/details?id=com.microsoft.PreviewApp) device.
 - Device and workstation on the same reachable network
     
 

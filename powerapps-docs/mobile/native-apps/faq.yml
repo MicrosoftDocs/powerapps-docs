@@ -24,7 +24,7 @@ sections:
 
       - question: How do I get an app ID before creating a Wrap project?
         answer: |
-          Follow [Step 10 of the native app quickstart](quickstart-native-apps.md#step-10-deploy-your-app). The first successful push assigns the **Power Apps app ID**. Rebuild and push with that ID before you wrap the app in the same environment. You don't create the Power Apps app ID by creating a Wrap project or by entering your Entra client ID. If `/deploy` can't verify the target base before the first push, resolve that prerequisite with your administrator or Power Apps support rather than inserting placeholder metadata.
+          The first successful push assigns the **Power Apps app ID**. A Wrap project or an Entra client ID can't supply it. Follow the [deployment steps](quickstart-native-apps.md#step-10-deploy-your-app) to verify the target base, rebuild with the assigned ID, and then open Wrap.
 
       - question: What should I check if push reports a missing dist directory or entry point?
         answer: |
@@ -79,8 +79,15 @@ sections:
         answer: |
           The [Firebase Cloud Messaging walkthrough](quickstart-native-apps.md#step-11-add-push-notifications-by-using-firebase-cloud-messaging) uses an app-specific native build, Firebase configuration, and Apple Push Notification service (APNs) credentials for iOS. It isn't a supported test path in the shared Power Apps Mobile Preview app or in managed Wrap. Power Automate notification instructions for the Power Apps mobile player don't establish support for this standalone app. Check the [native preview limitations](overview.md#limitations) for current availability.
 
-  - name: Licenses and preview changes
+  - name: Privacy, licenses, and preview changes
     questions:
+      - question: How do I control plugin telemetry and monitor my own app?
+        answer: |
+          These are separate settings:
+
+          - **Plugin usage data** goes to Microsoft by default. Use `/mobile-app:telemetry status` to check your preference or `/mobile-app:telemetry off` to stop transmission. Sanitized local diagnostics remain. Events can include verified tenant, environment, and Dataverse organization IDs, but not prompts, credentials, or business records. See [plugin telemetry and privacy](https://github.com/microsoft/power-platform-skills/blob/main/plugins/mobile-apps/README.md#telemetry-and-privacy).
+          - **Application Insights for your app** is off by default. Use `/setup-app-insights` to connect an existing Azure resource, change it, or disable it. For custom events, such as saving a work order, ask `/edit-app` separately. Don't include customer data in events.
+
       - question: How do I identify third-party licenses and prepare a bill of materials?
         answer: |
           Start with the license and notices shipped with your [published template](https://www.npmjs.com/package/@microsoft/power-apps-native-template) release. Dependencies have their own licenses. Review the licenses and attribution requirements of the exact Expo modules and other components you distribute.
