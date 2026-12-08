@@ -49,6 +49,8 @@ items:
           href: how-to/create-basic-asset-management-api-azure-functions.md
         - name: Embed in an iframe
           href: how-to/embed-iframe.md
+        - name: Mobile support
+          href: mobile-guide.md
         - name: Use environment variables
           href: how-to/use-environment-variables.md
         - name: Get context data
