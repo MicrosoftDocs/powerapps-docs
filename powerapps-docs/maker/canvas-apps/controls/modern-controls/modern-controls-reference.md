@@ -36,6 +36,8 @@ Before implementing modern controls in your app, review the overview of modern c
 
 **[Badge](modern-controls-badge.md)** – A badge is a visual decoration for UI elements.
 
+**[Breadcrumb (preview)](modern-control-breadcrumb.md)** - Show a navigation path and respond when users select a destination.
+
 **[Button](modern-control-button.md)** – Interact with the app by clicking or tapping.
 
 **[Card (preview)](modern-control-card.md)** - Cards help makers create clean, responsive object summaries such as contact tiles, document previews, or product listings in either horizontal or vertical orientation.

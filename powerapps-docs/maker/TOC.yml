@@ -545,6 +545,8 @@
           href: ./canvas-apps/controls/modern-controls/modern-control-avatar-group.md
         - name: Badge
           href: ./canvas-apps/controls/modern-controls/modern-controls-badge.md
+        - name: Breadcrumb (preview)
+          href: ./canvas-apps/controls/modern-controls/modern-control-breadcrumb.md
         - name: Button
           href: ./canvas-apps/controls/modern-controls/modern-control-button.md
         - name: Card
