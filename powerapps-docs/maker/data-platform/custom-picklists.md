@@ -10,7 +10,7 @@ ms.author: matp
 search.audienceType: 
   - maker
 ---
-# Create a choice
+# Create a choice column
 
 Choice columns allow you to include dropdown lists of fixed values to a user within your app to ensure data consistency. Choice columns were formerly referred to as option sets and are sometimes called picklists. Similar to tables, there are both standard choices or makers have the ability to create custom choice columns to use in apps.
 
