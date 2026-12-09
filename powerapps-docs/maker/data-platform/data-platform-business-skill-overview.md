@@ -1,7 +1,7 @@
 ---
 title: "Business skills overview" 
 description: Learn how business skills provide reusable business-process instructions to Copilot and agents through Business Applications in Work IQ or direct Dataverse MCP connections.
-ms.date: 11/17/2026
+ms.date: 12/08/2026
 ms.reviewer: matp
 ms.topic: how-to
 author: prithvi-khosla
@@ -35,6 +35,12 @@ Key capabilities include:
 - Maintainability—Update a skill in one place to change the instructions available to agents.
 - Governance—Control who can create, modify, and use business skills through ownership, sharing, and Dataverse security roles.
 - Solution awareness—Add skills to solutions and move them across environments.
+
+## Skill learning (preview)
+
+Skill learning helps you reuse the business logic already defined in your environment. With **Learn from your system**, AI analyzes Power Automate flows, business process flows, Dataverse plug-ins, and Dataverse tables and schemas to suggest new skills or changes to existing skills.
+
+Review the suggestions and their source artifacts, accept the suggestions you want to keep, and refine the instructions before activating them. Suggestions aren't automatically activated. For prerequisites and setup instructions, see [Learn business skills from your system (preview)](data-platform-business-skill-learning.md).
 
 ## Skill structure 
 

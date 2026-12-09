@@ -1,7 +1,7 @@
 ---
 title: "Create and use business skills" 
 description: Create and manage business skills in Power Apps, and use them with Copilot and agents.
-ms.date: 11/17/2026
+ms.date: 12/08/2026
 ms.reviewer: matp
 ms.topic: how-to
 author: prithvi-khosla
@@ -42,10 +42,11 @@ The **Business skills** page is the central hub for managing all business proces
 
 ### Create a business skill
 
-You can create a business skill in Power Apps in two ways:
+Create a business skill in Power Apps by using one of the following methods:
 
 - [Start from scratch](#start-from-scratch) to define a skill with help from Skill Builder or write the instructions yourself.
 - [Upload a business skill](#upload-a-business-skill) to reuse an existing skill in a markdown or zip file.
+- [Learn from your system (preview)](data-platform-business-skill-learning.md) to review AI-generated suggestions based on existing business logic in your environment.
 
 #### Start from scratch
 
