@@ -2561,6 +2561,8 @@
         href: ./data-platform/data-platform-business-skill-overview.md
       - name: Create and use business skills
         href: ./data-platform/data-platform-business-skills.md
+      - name: Learn business skills from your system (preview)
+        href: ./data-platform/data-platform-business-skill-learning.md
     - name: Dataverse semantic model
       items:
       - name: Overview
