@@ -1,10 +1,10 @@
 ---
 title: Connect to Dataverse with model context protocol FAQ
 description: Frequently asked questions about using Microsoft Dataverse with a model context protocol server. 
-author: seanwat-msft
+author: kewear
 ms.component: cds
 ms.topic: how-to
-ms.date: 06/05/2026
+ms.date: 12/08/2026
 ms.subservice: dataverse-maker
 ms.author: spatankar
 ms.reviewer: matp
@@ -32,7 +32,9 @@ Yes. The Dataverse MCP server respects Dataverse security roles and row-level se
 
 ## Are there costs associated with using the Dataverse MCP server?
 
-Starting December 15, 2025, Dataverse MCP tools are charged when accessed by AI agents created outside of Microsoft Copilot Studio. If you have qualifying Dynamics 365 Premium licenses or a Microsoft 365 Copilot User Subscription License (USL), you aren't charged for accessing Dynamics 365 data. For information about billing rates, see [Connect to Dataverse with Model Context Protocol](data-platform-mcp.md#list-of-tools).
+Billable use of the Dataverse MCP server is measured in Copilot Credits. Whether usage is billed depends on how you access the server and what your license covers.
+
+For an overview of billing and spending controls, see [Usage-Based Billing and Cost Management for Copilot Credits](/copilot/plan/usage-based-billing-overview-copilot-credits). For licensing details and rates, see the [Copilot Credits Licensing Guide]([https://aka.ms/CopilotCredits/LicensingGuide](https://go.microsoft.com/fwlink/?LinkId=2392012).
 
 ## Can I use the Dataverse MCP server with multiple environments?
 

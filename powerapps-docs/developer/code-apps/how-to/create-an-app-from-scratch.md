@@ -6,10 +6,10 @@ ms.topic: quickstart
 ms.author: jordanchodak
 ms.reviewer: jdaly
 author: jordanchodakWork
-ms.date: 08/13/2026
+ms.date: 12/08/2026
 ---
 
-# Quickstart: Create a code app using the Power Apps CLI
+# Quickstart: Create a code app by using the Power Apps CLI
 
 This article shows you how to install the Power Apps CLI, create a blank app from a Vite template, run the app locally, and publish it to Power Apps.
 
@@ -18,7 +18,7 @@ For a complete list of commands, see [Power Apps CLI command reference](../refer
 ## Prerequisites
 
 - A Power Platform environment with code apps enabled
-- [Node.js](https://nodejs.org/) Long Term Support (LTS) version
+- [Node.js](https://nodejs.org/) Long-Term Support (LTS) version
 - [Git](https://git-scm.com/)
 
 ## Step 1: Create the project
@@ -101,6 +101,8 @@ pa app push
 When the command finishes successfully, it returns a Power Apps URL where you can run the app.
 
 You can also go to [Power Apps](https://make.powerapps.com/?utm_source=padocs&utm_medium=linkinadoc&utm_campaign=referralsfromdoc) to play, share, or view details for the app.
+
+To run the published app in the Power Apps mobile app on Android or iOS, see [Mobile support for code apps](../mobile-guide.md).
 
 ## Related information
 
