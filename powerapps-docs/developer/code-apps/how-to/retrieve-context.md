@@ -3,7 +3,7 @@ title: "How to: Get context data"
 description: "Use the getContext function to get context information about the app and signed-in user. This information enables apps to deliver personalized experiences and make informed decisions at runtime based on metadata."
 ms.author: jordanchodak
 author: jordanchodakWork
-ms.date: 10/02/2026
+ms.date: 12/08/2026
 ms.reviewer: jdaly
 ms.topic: how-to
 contributors:
@@ -98,8 +98,9 @@ The following table describes the properties available in the `IUserContext` int
 
 ### IHostContext
 
-The following table describes the property available in the `IHostContext` interface:
+The following table describes the properties available in the `IHostContext` interface:
 
 |Property|Type|Description|
 |---|---|---|
+| `platform` | string (optional) | Where the app runs: `web` in a web browser, or `android` or `ios` in the Power Apps mobile app. |
 | `sessionId` | string | The ID of the current session. This value changes every time the app is opened |

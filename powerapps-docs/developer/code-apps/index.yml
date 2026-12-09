@@ -94,6 +94,8 @@ landingContent:
             url: how-to/create-basic-asset-management-api-azure-functions.md
           - text: Embed in an iframe
             url: how-to/embed-iframe.md
+          - text: Mobile support
+            url: mobile-guide.md
           - text: Application lifecycle management (ALM)
             url: how-to/alm.md
 
