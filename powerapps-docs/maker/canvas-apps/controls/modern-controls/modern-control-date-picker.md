@@ -183,7 +183,7 @@ Use custom format strings when you need a specific date representation not avail
 
 **AccessibleLabel** – A label for screen readers to announce what the control is for. It should describe the purpose of the date picker, not the current selection.
 
-**ContentLanguage** – The language used for formatting dates and calendar display. The app settings provide the value if you don't specify it.
+**ContentLanguage** – The language of the control's content, used by assistive technologies such as screen readers. Set a language tag such as `"fr-FR"` when the content language differs from the control's container. If you leave this property blank, the control inherits the containing content's language. This property doesn't translate content or control date formatting or calendar localization.
 
 ## Example
 
