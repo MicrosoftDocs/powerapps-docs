@@ -50,7 +50,7 @@ You can run the Plug-in Profiler from two tools: the Plug-in Registration Tool a
 
 #### [Power Platform Tools](#tab/pptools)
 
-1. Follow the instructions in [Install Power Platform Tools](tools/devtools-install.md).
+1. Follow the instructions in [Install Power Platform Tools](/power-platform/developer/devtools-vs).
 
 ---
 
