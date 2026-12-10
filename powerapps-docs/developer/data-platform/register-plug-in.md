@@ -21,7 +21,7 @@ After a plug-in is written and compiled, it must be registered with the [event f
 
 The PRT creates Dataverse object registrations and supports editing those registrations. This article describes how to register a plug-in assembly and message processing step, add an assembly to a solution, and perform other common plug-in related operations using the Plug-in Registration tool.
 
-The Visual Studio extension provides a more feature rich development environment and covers the entire coding, deployment, and debugging/profiling development process. For information about using the Power Platform Tools extension for Visual Studio, see the [quickstart](tools/devtools-create-plugin.md).
+The Visual Studio extension provides a more feature rich development environment and covers the entire coding, deployment, and debugging/profiling development process. For information about using the Power Platform Tools extension for Visual Studio, see the [quickstart](/power-platform/developer/howto/vs-create-plugin).
 
 ## About the Plug-in Registration tool
 
@@ -166,7 +166,7 @@ When you configure an entity image, it's important that you recognize that the t
 
 #### Add an entity image
 
-Use the [Power Platform Tools](tools/devtools-install.md) extension for Visual Studio to [add an entity image](tools/devtools-create-plugin.md#add-an-entity-image) to a plug-in step.
+Use the [Power Platform Tools](/power-platform/developer/devtools-vs) extension for Visual Studio to [add an entity image](/power-platform/developer/howto/vs-create-plugin#add-an-entity-image) to a plug-in step.
 
 Alternately, you can use the Plug-in Registration Tool to add an entity image to a step by following the instructions in [Tutorial: Update a plug-in](tutorial-update-plug-in.md) under the section [Add an image](tutorial-update-plug-in.md#add-an-image).
 

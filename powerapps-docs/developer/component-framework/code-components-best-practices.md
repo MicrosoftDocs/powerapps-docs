@@ -288,4 +288,4 @@ For best practices on code components with ALM, Azure DevOps, and GitHub, see th
 - [Code components for canvas apps](component-framework-for-canvas-apps.md)
 - [Create and build a code component](create-custom-controls-using-pcf.md)
 - [Learn Power Apps component framework](/training/paths/use-power-apps-component-framework)
-- [Use code components in Power Pages](../../maker/portals/component-framework.md)
+- [Use code components in Power Pages](/power-pages/configure/component-framework)
