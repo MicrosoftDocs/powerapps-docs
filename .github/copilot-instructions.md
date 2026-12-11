@@ -35,7 +35,7 @@ Follow the [Microsoft Writing Style Guide](https://learn.microsoft.com/style-gui
 - Sentence case headings (no gerunds in titles)
 - Be concise, and break up long sentences
 - Use the Oxford comma in lists
-- Number all ordered lists sequentially like "1.", "2.", "3.".
+- Number all ordered list items as "1." (not sequential numbering like "1.", "2.", "3.", etc.)
 - Complete sentences with proper punctuation in all list items
 - Avoid "etc." or "and so on" - provide complete lists or use "for example"
 - No consecutive headings without content between them
