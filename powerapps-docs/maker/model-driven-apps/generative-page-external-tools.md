@@ -4,7 +4,7 @@ description: Learn how to use AI code generation tools like GitHub Copilot CLI t
 author: jasongre
 ms.author: jasongre
 ms.reviewer: matp
-ms.date: 10/28/2026
+ms.date: 12/10/2026
 ms.topic: how-to
 ms.service: powerapps
 ms.subservice: mda-maker
@@ -186,18 +186,28 @@ Review the custom API and its inputs in the plan before you approve the build. T
 
 Power Apps can automatically export operational telemetry for generative pages to Azure Application Insights. This capability works the same way for pages created with AI code generation tools and pages created in Power Apps (make.powerapps.com).
 
-An administrator must first configure Application Insights data export for the environment in the Power Platform admin center. After the export is configured, Power Apps automatically reports supported telemetry from published generative pages. Your prompt and generated page code don't need to initialize the Application Insights JavaScript SDK, include a connection string, or add telemetry calls.
+An administrator must first configure Application Insights data export for the environment in the Power Platform admin center. After the export is configured, Power Apps automatically reports supported operational telemetry from published generative pages. For these automatically collected signals, your prompt and generated page code don't need to initialize the Application Insights JavaScript SDK, include a connection string, or add telemetry calls.
 
 Automatically exported telemetry includes:
 
 - Completed page loads in the `pageViews` table.
 - Unhandled page-rendering errors and promise rejections in the `exceptions` table.
 - Supported `dataApi` operations in the `dependencies` table.
-- Navigation initiated from a generative page in the `pageViews` table.
+- Navigation attempts from a generative page in the `pageViews` table. These events don't confirm that the destination finished loading.
 
-Application Insights telemetry for generative pages is a preview feature. Availability might vary by environment while the feature is rolling out.
+Both automatically collected telemetry and custom telemetry for generative pages are preview features.
 
 For setup instructions, go to [Export data to Application Insights](/power-platform/admin/set-up-export-application-insights). For the model-driven app telemetry schema and query guidance, go to [Telemetry events for model-driven apps](/power-platform/admin/telemetry-events-model-driven-apps).
+
+#### Add custom telemetry to a generative page (preview)
+
+Use custom telemetry to measure business actions that aren't covered by automatically collected telemetry, such as completing a task, applying a filter, or finishing an approval. Describe what you want to measure and when to record it in your authoring prompt. Custom telemetry uses the environment's configured Application Insights export and is added only when you explicitly request it or add instrumentation to the page's code.
+
+For example:
+
+> Add telemetry to the Approve button. After the approval operation succeeds, record an event named ApprovalCompleted with outcome success and source approval-button. Don't include record contents, names, email addresses, or reviewer comments.
+
+For setup, the complete walkthrough, code examples, queries, privacy guidance, and API details, see [Add custom telemetry to generative pages (preview)](../../developer/model-driven-apps/generative-page/custom-telemetry.md).
 
 ## Edit an existing generative page
 
