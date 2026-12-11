@@ -1,7 +1,7 @@
 ---
 title: Use open types with custom APIs
 description: Learn how to use open types with Microsoft Dataverse custom APIs.
-ms.date: 08/02/2023
+ms.date: 12/10/2023
 ms.topic: how-to
 author: MsSQLGirl
 ms.author: jukoesma
@@ -349,7 +349,7 @@ When you use the Web API to send data that contains an array, the following erro
 
 This error doesn't occur when the client application is using the SDK for .NET or when no plug-in is set for the custom API.
 
-Use the **Feedback** for **This page** button below to submit questions you have about open types.
+Use the **Was this page helpful?** buttons on the right side to submit questions you have about open types.
 
 ## See also
 
