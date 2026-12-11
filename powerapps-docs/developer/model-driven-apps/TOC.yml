@@ -1014,6 +1014,8 @@
     items:
     - name: Overview
       href: generative-page/data-api/index.md
+    - name: Add custom telemetry (preview)
+      href: generative-page/custom-telemetry.md
     - name: Dataverse table methods
       href: generative-page/data-api/dataverse-table-methods.md
     - name: Connector methods
