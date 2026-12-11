@@ -56,6 +56,8 @@ Before implementing modern controls in your app, review the overview of modern c
 
 **[Dropdown (preview)](modern-control-dropdown.md)** – Select a value from the list of items.
 
+**[Facet (preview)](modern-control-facet.md)** - Filter supplied records through typed fields, search choices, and display matching records.
+
 **[Form](modern-control-form.md)** - Display, edit, and create records with a modern Edit or Display form.
 
 **[Header](modern-controls-header.md)** – A control that creates a modern app header.
