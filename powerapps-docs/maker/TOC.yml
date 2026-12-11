@@ -561,6 +561,8 @@
           href: ./canvas-apps/controls/modern-controls/modern-control-date-picker.md
         - name: Dropdown
           href: ./canvas-apps/controls/modern-controls/modern-control-dropdown.md
+        - name: Facet (preview)
+          href: ./canvas-apps/controls/modern-controls/modern-control-facet.md
         - name: Form
           href: ./canvas-apps/controls/modern-controls/modern-control-form.md
         - name: Header
